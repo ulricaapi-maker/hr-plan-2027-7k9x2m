@@ -133,6 +133,22 @@
     background: rgba(173, 200, 249, 0.16); color: #E8F0FE;
     border: 1px solid rgba(173, 200, 249, 0.35);
   }
+  .v-tag.exist {
+    background: var(--slate-head); color: #FFFFFF;
+    border: 1px solid var(--slate-head);
+  }
+  .v-tag.exist-dark {
+    background: rgba(255, 255, 255, 0.24); color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .phase-badge {
+    display: inline-flex; align-items: center; height: 19px; padding: 0 7px;
+    border-radius: 3px; font-size: 10px; font-weight: 700; margin-left: 7px;
+    vertical-align: middle;
+  }
+  .phase-1 { background: var(--sky-bg); color: var(--navy); border: 1px solid var(--sky); }
+  .phase-2 { background: var(--peach-bg); color: #C2530A; border: 1px solid #F4D2BA; }
+  .g-row-title.flex { display: flex; align-items: center; }
 
   .legend-inline { display: flex; align-items: center; gap: 14px; font-size: 11.5px; color: var(--gray-text); }
   .legend-item { display: flex; align-items: center; gap: 6px; }
@@ -296,7 +312,7 @@
   <a href="#p1">第 1 页：集团对 IT 需求</a>
   <a href="#p2">第 2 页：BU 对 IT 需求</a>
   <a href="#p3">第 3 页：交付路线图</a>
-  <span class="hint">v5 · 已备份 v4</span>
+  <a href="#p4">第 4 页：ASSC 对 IT 需求</a>
 </nav>
 
 <!-- ==================== 第 1 页：集团对 IT 的需求总览 ==================== -->
@@ -652,6 +668,157 @@
           <div class="base-row">
             <span class="blbl">持续演进</span>
             <div class="rm-bar white" style="position:static;width:190px;">HRONE 机器人专项</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-bar"></div>
+      <div class="footer-brand">纵腾集团<span>ZONGTENG GROUP</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第 4 页：ASSC 对 IT 的需求总览 ==================== -->
+<section class="slide-wrap" id="p4">
+  <div class="slide-caption"><span><b>第 4 页</b> · ASSC 对 IT 的需求总览（统一官方 5 色与第 1 页风格）</span><span>1280 × 720</span></div>
+  <div class="slide">
+    <div class="deco-navy"></div>
+    <div class="deco-orange"></div>
+    <div class="slide-header">
+      <div class="header-top">
+        <div class="slide-title">ASSC 对 IT 的需求总览</div>
+        <div class="legend-inline">
+          <div class="legend-item"><span class="v-tag exist" style="height:20px;padding:0 9px;font-size:10.5px;">现有功能</span></div>
+          <div class="legend-item"><span class="v-tag" style="height:20px;padding:0 9px;font-size:10.5px;">新增功能</span></div>
+        </div>
+      </div>
+      <div class="title-rule"></div>
+    </div>
+
+    <div class="p1-body">
+      <div class="p1-top">
+        <!-- 左：采购业务流程（3 项） -->
+        <div class="group-box">
+          <div class="group-bar accent-navy">
+            <span>采购业务流程</span>
+            <small>3 项</small>
+          </div>
+          <div class="group-rows">
+            <div class="g-row">
+              <div class="g-row-title flex">需求申请、整合与寻源<span class="phase-badge phase-1">一阶段</span></div>
+              <div class="g-row-desc">基于自主研发流程表单能力新增需求申请流程，支持合并同类需求或拆分至多个寻源项目。</div>
+              <div class="val-tags">
+                <span class="v-tag">按明细指派采购员</span>
+                <span class="v-tag">发起寻源项目</span>
+                <span class="v-tag">支持直接下单和网购</span>
+              </div>
+            </div>
+
+            <div class="g-row">
+              <div class="g-row-title flex">合同与订单管理<span class="phase-badge phase-2">二阶段</span></div>
+              <div class="g-row-desc">下单时自动匹配有效合同价并校验剩余额度，订单作废后释放已占额度。</div>
+              <div class="val-tags">
+                <span class="v-tag">框架合同下单</span>
+                <span class="v-tag">合同变更保留历史版本</span>
+                <span class="v-tag">订单关联原始需求</span>
+              </div>
+            </div>
+
+            <div class="g-row">
+              <div class="g-row-title flex">接入资产管理平台<span class="phase-badge phase-2">二阶段</span></div>
+              <div class="g-row-desc">采购平台将资产类订单明细同步至资产管理平台，方便资产管理员追溯采购来源。</div>
+              <div class="val-tags">
+                <span class="v-tag">同步订单明细</span>
+                <span class="v-tag">关联物料编码</span>
+                <span class="v-tag">追溯原始申请</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右：供应商协作与运营管理（4 项） -->
+        <div class="group-box">
+          <div class="group-bar accent-orange">
+            <span>供应商协作与运营管理</span>
+            <small>4 项</small>
+          </div>
+          <div class="group-rows">
+            <div class="g-row" style="padding:8px 16px;">
+              <div class="g-row-title flex">供应商准入管理<span class="phase-badge phase-1">一阶段</span></div>
+              <div class="g-row-desc">同步 SRM 供应商档案，跟踪考察期和准入状态；采购员可维护准入明细并筛选可参与报价的供应商。</div>
+              <div class="val-tags">
+                <span class="v-tag exist">供应商档案</span>
+                <span class="v-tag">SRM 档案同步</span>
+                <span class="v-tag">考察到期提醒</span>
+                <span class="v-tag">按准入状态邀请</span>
+                <span class="v-tag">统计采购额与活跃度</span>
+              </div>
+            </div>
+
+            <div class="g-row" style="padding:8px 16px;">
+              <div class="g-row-title flex">物料编码管理<span class="phase-badge phase-1">一阶段</span></div>
+              <div class="g-row-desc">统一物料分类和编码规则，采购申请、寻源项目、合同和订单共用同一物料编码。</div>
+              <div class="val-tags">
+                <span class="v-tag">申请审批与查重</span>
+                <span class="v-tag">停用后禁止新引用</span>
+                <span class="v-tag">历史单据仍可查</span>
+              </div>
+            </div>
+
+            <div class="g-row" style="padding:8px 16px;">
+              <div class="g-row-title flex">采购供应商门户<span class="phase-badge phase-1">一阶段</span></div>
+              <div class="g-row-desc">供应商通过门户参与多轮报价，采购方开标、比价和定标后，向中标供应商下单。</div>
+              <div class="val-tags">
+                <span class="v-tag exist">供应商报价</span>
+                <span class="v-tag">开标</span>
+                <span class="v-tag exist">比价</span>
+                <span class="v-tag exist">定标</span>
+                <span class="v-tag">按定标结果下单</span>
+              </div>
+            </div>
+
+            <div class="g-row" style="padding:8px 16px;">
+              <div class="g-row-title flex">采购分析与风险预警<span class="phase-badge phase-2">二阶段</span></div>
+              <div class="g-row-desc">按业务单元分析采购金额和订单数量，提醒采购员跟进即将截标的项目和到期合同。</div>
+              <div class="val-tags">
+                <span class="v-tag">截标与合同到期提醒</span>
+                <span class="v-tag">采购金额趋势</span>
+                <span class="v-tag">订单执行报表</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下：平台基础能力横向通栏（深藏蓝反白） -->
+      <div class="p1-base">
+        <div class="p1-base-head">
+          <b>平台基础能力</b>
+          <span>共 2 项</span>
+        </div>
+        <div class="p1-base-item">
+          <div class="p1-base-top">
+            <div class="g-row-title">业务数据与系统集成</div>
+            <div class="g-row-desc">整合自主研发流程表单能力，对接 SRM，按明细关联采购申请、寻源项目和订单。</div>
+          </div>
+          <div class="val-tags">
+            <span class="v-tag on-dark">跨单据追溯来源</span>
+            <span class="v-tag on-dark">同步失败可重试</span>
+          </div>
+        </div>
+        <div class="p1-base-item">
+          <div class="p1-base-top">
+            <div class="g-row-title">权限与运行保障</div>
+            <div class="g-row-desc">内部用户通过飞书授权登录；外部用户仅可查看本企业单据，无法访问内部敏感数据。</div>
+          </div>
+          <div class="val-tags">
+            <span class="v-tag exist-dark">用户和权限管理</span>
+            <span class="v-tag on-dark">飞书授权登录</span>
+            <span class="v-tag on-dark">敏感数据隔离</span>
+            <span class="v-tag on-dark">操作审计</span>
+            <span class="v-tag on-dark">高峰负载验证</span>
           </div>
         </div>
       </div>
