@@ -440,13 +440,14 @@
   .p2-grp:last-child { border-bottom: none; }
   .p2-grp-lbl {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 2px; border-right: 1px solid #E2E8F0; border-left: 4px solid var(--navy);
-    background: #F4F7FB; color: var(--navy);
+    gap: 2px; border-right: 1px solid #E2E8F0; border-left: 5px solid #0E1D49;
+    background: #ECEFF6; color: #0E1D49;
   }
-  .p2-grp-lbl.geu { border-left-color: #3B6CC4; background: #F2F6FE; color: #1E40AF; }
-  .p2-grp-lbl.fbu { border-left-color: var(--slate-head); background: #F5F7FA; color: var(--slate-head); }
-  .p2-grp-lbl.lbu { border-left-color: #64748B; background: #F8FAFC; color: #475569; }
-  .p2-grp-lbl.common { border-left-color: var(--orange); background: var(--peach-bg); color: #C2530A; }
+  .p2-grp-lbl.fbu { border-left-color: #0E1D49; background: #ECEFF6; color: #0E1D49; }
+  .p2-grp-lbl.gus { border-left-color: #2563EB; background: #EFF6FF; color: #1D4ED8; }
+  .p2-grp-lbl.geu { border-left-color: #0F766E; background: #EDF9F7; color: #0F766E; }
+  .p2-grp-lbl.lbu { border-left-color: #64748B; background: #F1F5F9; color: #475569; }
+  .p2-grp-lbl.common { border-left-color: #ED7422; background: #FFF5ED; color: #C2530A; }
   .p2-grp-lbl b { font-size: 12.6px; font-weight: 800; }
   .p2-grp-lbl span { font-size: 9.8px; color: var(--gray); font-weight: 500; }
   .p2-grp-rows { display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -797,11 +798,11 @@
       <div class="header-top">
         <div class="slide-title" style="font-size:23px;white-space:nowrap;">BU 对 IT 的需求总览（FBU / GUS / GEU / LBU）</div>
         <div class="legend-inline" style="gap:10px;font-size:10.6px;white-space:nowrap;flex-shrink:0;">
-          <div class="legend-item"><span class="legend-swatch" style="background:var(--navy)"></span>GUS</div>
-          <div class="legend-item"><span class="legend-swatch" style="background:#3B6CC4"></span>GEU</div>
-          <div class="legend-item"><span class="legend-swatch" style="background:var(--slate-head)"></span>FBU</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#0E1D49"></span>FBU</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#2563EB"></span>GUS</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#0F766E"></span>GEU</div>
           <div class="legend-item"><span class="legend-swatch" style="background:#64748B"></span>LBU</div>
-          <div class="legend-item"><span class="legend-swatch" style="background:var(--orange)"></span>共性需求</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#ED7422"></span>共性需求</div>
         </div>
       </div>
       <div class="title-rule"></div>
@@ -815,6 +816,33 @@
         <div>核心价值</div>
       </div>
       <div class="p2-groups">
+        <!-- FBU (4) -->
+        <div class="p2-grp g4">
+          <div class="p2-grp-lbl fbu"><b>FBU</b><span>4 项</span></div>
+          <div class="p2-grp-rows">
+            <div class="p2-item">
+              <div class="p2-name">精细化环节工时管理</div>
+              <div class="p2-desc">记录外包工在各作业环节的工时投入，输出精细化工时分析数据。</div>
+              <div class="p2-vals"><span class="v-tag">识别效率短板</span><span class="v-tag">提升整体人效</span></div>
+            </div>
+            <div class="p2-item">
+              <div class="p2-name">考勤合规管控</div>
+              <div class="p2-desc">按国家/地区配置工时与加班上限（支持拦截、预警或走特批），覆盖加班申请校验、实际工时监控及超限提醒。</div>
+              <div class="p2-vals"><span class="v-tag orange">超工时风险事前拦截</span><span class="v-tag orange">海外合规可控</span></div>
+            </div>
+            <div class="p2-item">
+              <div class="p2-name">考勤 T+1 确认</div>
+              <div class="p2-desc">次日（T+1）自动推送前一天考勤结果，无异常一键确认，有异常直接发起补卡/请假流程；未确认自动逐级提醒，结果同步算薪。</div>
+              <div class="p2-vals"><span class="v-tag">异常日清不堆积</span><span class="v-tag">减少封存前催办</span></div>
+            </div>
+            <div class="p2-item">
+              <div class="p2-name">学习与考试平台</div>
+              <div class="p2-desc">建设通用型培训考试管理能力，覆盖课程、签到、考试与学习档案，并支撑储备仓长等培养项目。</div>
+              <div class="p2-vals"><span class="v-tag">培训过程留痕</span><span class="v-tag">支撑梯队培养</span></div>
+            </div>
+          </div>
+        </div>
+
         <!-- GUS (3) -->
         <div class="p2-grp g3">
           <div class="p2-grp-lbl gus"><b>GUS</b><span>3 项</span></div>
@@ -850,33 +878,6 @@
               <div class="p2-name">考勤应用工时核算</div>
               <div class="p2-desc">完成多国考勤规则适配，重点落地法国周超加班等当地合规流程管控。</div>
               <div class="p2-vals"><span class="v-tag orange">规避当地劳工合规风险</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FBU (4) -->
-        <div class="p2-grp g4">
-          <div class="p2-grp-lbl fbu"><b>FBU</b><span>4 项</span></div>
-          <div class="p2-grp-rows">
-            <div class="p2-item">
-              <div class="p2-name">精细化环节工时管理</div>
-              <div class="p2-desc">记录外包工在各作业环节的工时投入，输出精细化工时分析数据。</div>
-              <div class="p2-vals"><span class="v-tag">识别效率短板</span><span class="v-tag">提升整体人效</span></div>
-            </div>
-            <div class="p2-item">
-              <div class="p2-name">考勤合规管控</div>
-              <div class="p2-desc">按国家/地区配置工时与加班上限（支持拦截、预警或走特批），覆盖加班申请校验、实际工时监控及超限提醒。</div>
-              <div class="p2-vals"><span class="v-tag orange">超工时风险事前拦截</span><span class="v-tag orange">海外合规可控</span></div>
-            </div>
-            <div class="p2-item">
-              <div class="p2-name">考勤 T+1 确认</div>
-              <div class="p2-desc">次日（T+1）自动推送前一天考勤结果，无异常一键确认，有异常直接发起补卡/请假流程；未确认自动逐级提醒，结果同步算薪。</div>
-              <div class="p2-vals"><span class="v-tag">异常日清不堆积</span><span class="v-tag">减少封存前催办</span></div>
-            </div>
-            <div class="p2-item">
-              <div class="p2-name">学习与考试平台</div>
-              <div class="p2-desc">建设通用型培训考试管理能力，覆盖课程、签到、考试与学习档案，并支撑储备仓长等培养项目。</div>
-              <div class="p2-vals"><span class="v-tag">培训过程留痕</span><span class="v-tag">支撑梯队培养</span></div>
             </div>
           </div>
         </div>
