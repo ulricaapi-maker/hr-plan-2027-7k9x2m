@@ -328,7 +328,8 @@
     background: rgba(20, 184, 166, 0.18); color: #99F6E4; border: 1px solid rgba(94, 234, 212, 0.36);
   }
   .compact-p1 { gap: 16px; }
-  .compact-p1 .group-rows .g-row { padding: 10px 16px; gap: 6px; }
+  .compact-p1 .group-rows .g-row { padding: 8px 16px; gap: 5px; flex: 1 1 0; }
+  .compact-p1 .group-rows .g-row.span-2 { flex: 2 1 0; }
   .compact-p1 .g-row-head {
     display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0;
   }
@@ -721,7 +722,7 @@
               <div class="g-row-desc">实现职位与职序、职族、职类及职级的关联管理；支持根据组织、职类职级规范职位命名。</div>
             </div>
 
-            <div class="g-row">
+            <div class="g-row span-2">
               <div class="g-row-head">
                 <div class="g-row-title">招聘管理系统</div>
                 <div class="val-tags">
