@@ -157,7 +157,17 @@
   /* ============================================================
      P0：2027人力域需求总览（全集团 · 1:1 复刻截图 2 质感与数据）
      ============================================================ */
-  .ov-sub { font-size: 11.5px; color: #34465F; margin-top: 6px; padding-left: 20px; }
+  .ov-sub {
+    font-size: 11.5px; color: #34465F; margin-top: 6px; padding-left: 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .ov-source {
+    font-size: 10.6px; color: #64748B; white-space: nowrap;
+  }
+  .ov-source a {
+    color: #1D4ED8; text-decoration: none; border-bottom: 1px solid rgba(29, 78, 216, 0.28);
+  }
+  .ov-source a:hover { color: #0E1D49; border-bottom-color: #0E1D49; }
   .ov-body {
     flex: 1; margin-left: 20px; display: flex; flex-direction: column; gap: 11px; margin-top: 8px;
   }
@@ -489,7 +499,10 @@
       </div>
       <div class="title-rule"></div>
     </div>
-    <div class="ov-sub">盘点业务真实诉求、归并同类痛点，聚焦核心域收敛出 2027 年度重点建设事项</div>
+    <div class="ov-sub">
+      <span>盘点业务真实诉求、归并同类痛点，聚焦核心域收敛出 2027 年度重点建设事项</span>
+      <span class="ov-source">数据来源：<a href="https://ztn.larkenterprise.com/wiki/AOCqwuNG3i59LDkP386cRWGGntf" target="_blank" rel="noopener noreferrer">https://ztn.larkenterprise.com/wiki/AOCqwuNG3i59LDkP386cRWGGntf</a></span>
+    </div>
 
     <div class="ov-body">
       <!-- 顶部 3 KPI -->
