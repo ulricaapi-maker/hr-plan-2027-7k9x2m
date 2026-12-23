@@ -320,19 +320,31 @@
   .g-pts { padding-left: 16px; display: flex; flex-direction: column; gap: 1.5px; font-size: 10.6px; line-height: 1.32; color: var(--gray-text); }
   .g-pts b { color: var(--navy); font-weight: 600; }
 
-  /* 第 2 页专属呼吸感微调（4 项右栏更舒展） */
+  /* 第 2 页专属呼吸感微调（标题与绿色价值标签同行） */
+  .v-tag.green {
+    background: #E6F6F4; color: #0F766E; border: 1px solid #BCE5DF;
+  }
+  .v-tag.green-dark {
+    background: rgba(20, 184, 166, 0.18); color: #99F6E4; border: 1px solid rgba(94, 234, 212, 0.36);
+  }
   .compact-p1 { gap: 16px; }
-  .compact-p1 .group-rows .g-row { padding: 8px 17px; gap: 5px; }
-  .compact-p1 .group-rows .g-row-title { font-size: 12.6px; }
-  .compact-p1 .group-rows .g-row-desc { font-size: 10.3px; line-height: 1.45; }
-  .compact-p1 .group-rows .g-pts { font-size: 10px; line-height: 1.42; gap: 2.5px; }
-  .compact-p1 .group-rows .val-tags { margin-top: 3px; gap: 5px; }
-  .compact-p1 .group-rows .v-tag { height: 18px; padding: 0 7px; font-size: 9.6px; }
-  .compact-p1 .p1-base { height: 100px; }
-  .compact-p1 .p1-base-item { padding: 12px 18px; gap: 5px; }
-  .compact-p1 .p1-base-item .g-row-title { font-size: 12.8px; }
-  .compact-p1 .p1-base-item .g-row-desc { font-size: 10.6px; line-height: 1.42; }
-  .compact-p1 .p1-base-item .v-tag { height: 18px; padding: 0 7px; font-size: 9.6px; }
+  .compact-p1 .group-rows .g-row { padding: 10px 16px; gap: 6px; }
+  .compact-p1 .g-row-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0;
+  }
+  .compact-p1 .group-rows .g-row-title { font-size: 12.6px; white-space: nowrap; flex-shrink: 0; }
+  .compact-p1 .g-row-head .val-tags {
+    margin-top: 0; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; min-width: 0;
+  }
+  .compact-p1 .group-rows .v-tag { height: 18px; padding: 0 6px; font-size: 9.2px; }
+  .compact-p1 .group-rows .v-tag.tight { padding: 0 5px; font-size: 8.9px; }
+  .compact-p1 .group-rows .g-row-desc { font-size: 10.6px; line-height: 1.5; }
+  .compact-p1 .group-rows .g-pts { font-size: 10.3px; line-height: 1.48; gap: 3px; }
+  .compact-p1 .p1-base { height: 96px; }
+  .compact-p1 .p1-base-item { padding: 14px 18px; justify-content: center; gap: 7px; }
+  .compact-p1 .p1-base-item .g-row-title { font-size: 12.8px; white-space: nowrap; }
+  .compact-p1 .p1-base-item .g-row-desc { font-size: 10.8px; line-height: 1.45; }
+  .compact-p1 .p1-base-item .v-tag { height: 18px; padding: 0 6px; font-size: 9.2px; }
 
   .p1-base {
     border-radius: 6px; background: var(--navy);
@@ -682,42 +694,48 @@
           </div>
           <div class="group-rows">
             <div class="g-row">
-              <div class="g-row-title">组织能力线上化</div>
+              <div class="g-row-head">
+                <div class="g-row-title">组织能力线上化</div>
+                <div class="val-tags">
+                  <span class="v-tag green">固化评估流程与标准</span>
+                  <span class="v-tag green">解放 BP 填表工作量</span>
+                  <span class="v-tag green">聚焦诊断与改进</span>
+                </div>
+              </div>
               <ol class="g-pts">
                 <li><b>组织结构：</b>核对部门职责、组织架构及岗位编制是否对应合理。</li>
                 <li><b>人才密度：</b>自动同步关键岗位、人才盘点及梯队数据，直接支撑评估。</li>
                 <li><b>文化氛围：</b>汇总满意度、敬业度问卷及人才标签，呈现部门文化氛围情况。</li>
               </ol>
-              <div class="val-tags">
-                <span class="v-tag">固化评估流程与标准</span>
-                <span class="v-tag">解放 BP 填表工作量</span>
-                <span class="v-tag">聚焦诊断与改进</span>
-              </div>
             </div>
 
             <div class="g-row">
-              <div class="g-row-title">岗职位体系标准化</div>
+              <div class="g-row-head">
+                <div class="g-row-title">岗职位体系标准化</div>
+                <div class="val-tags">
+                  <span class="v-tag green">同一岗位能横向对比</span>
+                  <span class="v-tag green">组织盘点有统一基准</span>
+                  <span class="v-tag green">招聘与定薪标准可落地</span>
+                </div>
+              </div>
               <div class="g-row-desc">实现职位与职序、职族、职类及职级的关联管理；支持根据组织、职类职级规范职位命名。</div>
-              <div class="val-tags">
-                <span class="v-tag">同一岗位能横向对比</span>
-                <span class="v-tag">组织盘点有统一基准</span>
-                <span class="v-tag">招聘与定薪标准可落地</span>
-              </div>
             </div>
 
             <div class="g-row">
-              <div class="g-row-title">招聘管理系统</div>
+              <div class="g-row-head">
+                <div class="g-row-title">招聘管理系统</div>
+                <div class="val-tags">
+                  <span class="v-tag green">编制到入职全流程打通</span>
+                  <span class="v-tag green">候选人资产集团沉淀</span>
+                  <span class="v-tag green">海外招聘流程在线可控</span>
+                </div>
+              </div>
               <ol class="g-pts">
                 <li><b>简历管理：</b>汇总多渠道简历，自动查重并按 BU 锁定；支持多语言职位发布（待定）。</li>
                 <li><b>人才库管理：</b>沉淀集团统一人才库，复用历史面试评价并展示 MBTI 信息。</li>
                 <li><b>面试协同：</b>对接飞书日程与海外时区排期，内置面试评价表与 AI 面试纪要。</li>
                 <li><b>Offer 与入职衔接：</b>衔接已有 Offer 审批、电子签及入职流程。</li>
               </ol>
-              <div class="val-tags">
-                <span class="v-tag">编制到入职全流程打通</span>
-                <span class="v-tag">候选人资产集团沉淀</span>
-                <span class="v-tag">海外招聘流程在线可控</span>
-              </div>
             </div>
           </div>
         </div>
@@ -730,57 +748,65 @@
           </div>
           <div class="group-rows">
             <div class="g-row">
-              <div class="g-row-title">定薪流程线上化</div>
+              <div class="g-row-head">
+                <div class="g-row-title">定薪流程线上化</div>
+                <div class="val-tags">
+                  <span class="v-tag green">定薪有依据可追溯</span>
+                  <span class="v-tag green">审批至 Offer 自动同步</span>
+                  <span class="v-tag green">沉淀真实定薪数据</span>
+                </div>
+              </div>
               <ol class="g-pts">
                 <li><b>方案版本留痕：</b>支持测算多版定薪方案，版本全程记录留痕。</li>
                 <li><b>特批线上留存：</b>超 CR 值（高于对应岗位薪酬标准）走线上特批，审批意见完整保存。</li>
                 <li><b>数据自动流转：</b>定薪结果自动同步至 Offer，并联动后续调薪等环节。</li>
               </ol>
-              <div class="val-tags">
-                <span class="v-tag">定薪有依据可追溯</span>
-                <span class="v-tag">审批至 Offer 自动同步</span>
-                <span class="v-tag">沉淀真实定薪数据</span>
-              </div>
             </div>
 
             <div class="g-row">
-              <div class="g-row-title">非人力成本及操作工预算</div>
+              <div class="g-row-head">
+                <div class="g-row-title">非人力成本及操作工预算</div>
+                <div class="val-tags">
+                  <span class="v-tag green tight">统一全球预算填报口径</span>
+                  <span class="v-tag green tight">历史基准自动带出</span>
+                  <span class="v-tag green tight">与正式编制预算合并</span>
+                </div>
+              </div>
               <ol class="g-pts">
                 <li><b>非人力成本测算线上化：</b>按人头测算的各项非人力成本科目，根据公式自动计算。</li>
                 <li><b>操作工预算线上化：</b>对接 OTWS 获取操作工历史薪酬（待定），完成操作工预算编制并与正式员工预算合并。</li>
               </ol>
-              <div class="val-tags">
-                <span class="v-tag">统一全球预算填报口径</span>
-                <span class="v-tag">历史基准自动带出</span>
-                <span class="v-tag">与正式编制预算合并</span>
-              </div>
             </div>
 
             <div class="g-row">
-              <div class="g-row-title">奖金分配平台（奖金 &amp; 调薪包）</div>
+              <div class="g-row-head">
+                <div class="g-row-title" style="font-size:12px;">奖金分配平台（奖金 &amp; 调薪包）</div>
+                <div class="val-tags">
+                  <span class="v-tag green tight">告别多版本线下核对</span>
+                  <span class="v-tag green tight">分层权限保护薪资隐私</span>
+                  <span class="v-tag green tight">超包与异动校验留痕</span>
+                </div>
+              </div>
               <ol class="g-pts">
                 <li><b>初版方案导入：</b>支持 COE 导入奖金及调薪包初版方案。</li>
                 <li><b>多层级拆分与合并：</b>支持调薪包、奖金包按部门逐级拆分下发及汇总合并。</li>
                 <li><b>规则化校验管控：</b>内置金额调整规则、超包校验及特批流程，过程留痕。</li>
               </ol>
-              <div class="val-tags">
-                <span class="v-tag">告别多版本线下核对</span>
-                <span class="v-tag">分层权限保护薪资隐私</span>
-                <span class="v-tag">超包与异动校验留痕</span>
-              </div>
             </div>
 
             <div class="g-row">
-              <div class="g-row-title">全球薪酬核算自动化</div>
+              <div class="g-row-head">
+                <div class="g-row-title">全球薪酬核算自动化</div>
+                <div class="val-tags">
+                  <span class="v-tag green tight">适配多国薪酬规则</span>
+                  <span class="v-tag green tight">社保至发薪全流程线上化</span>
+                  <span class="v-tag green tight">缩短算薪周期、降错漏</span>
+                </div>
+              </div>
               <ol class="g-pts">
                 <li><b>发薪全流程线上化：</b>打通社保增减员、公积金明细、个税申报及银行报盘发薪环节。</li>
                 <li><b>浮动数据直连算薪：</b>业务提成等浮动工资在 HRONE 线上管理，审批后直接对接算薪环节。</li>
               </ol>
-              <div class="val-tags">
-                <span class="v-tag">适配多国薪酬规则</span>
-                <span class="v-tag">社保至发薪全流程线上化</span>
-                <span class="v-tag">缩短算薪周期、降错漏</span>
-              </div>
             </div>
           </div>
         </div>
@@ -793,26 +819,26 @@
           <span>横向支撑 · 2 项</span>
         </div>
         <div class="p1-base-item">
-          <div class="p1-base-top">
+          <div class="g-row-head">
             <div class="g-row-title">表单自定义配置</div>
-            <div class="g-row-desc">HR 可拖拽调整表单与列表字段；同时承接集团 / GOFO 84 条 OA 流程切换。</div>
+            <div class="val-tags">
+              <span class="v-tag green-dark">适配变化及个性化业务</span>
+              <span class="v-tag green-dark">常规调整 HR 自己配</span>
+              <span class="v-tag green-dark">减少重复开发投入</span>
+            </div>
           </div>
-          <div class="val-tags">
-            <span class="v-tag on-dark">适配变化及个性化业务</span>
-            <span class="v-tag on-dark">常规调整 HR 自己配</span>
-            <span class="v-tag on-dark">减少重复开发投入</span>
-          </div>
+          <div class="g-row-desc">HR 可拖拽调整表单与列表字段；同时承接集团 / GOFO 84 条 OA 流程切换。</div>
         </div>
         <div class="p1-base-item">
-          <div class="p1-base-top">
+          <div class="g-row-head">
             <div class="g-row-title">集团信息一体化 &amp; 权限自动化</div>
-            <div class="g-row-desc">各地系统按法规分开部署，但统一管理全球组织和通讯录；员工入转调离后，系统按角色自动开通或收回各系统权限。</div>
+            <div class="val-tags">
+              <span class="v-tag green-dark">跨区域协同顺畅</span>
+              <span class="v-tag green-dark">数据不出当地保合规</span>
+              <span class="v-tag green-dark">异动控权防越权</span>
+            </div>
           </div>
-          <div class="val-tags">
-            <span class="v-tag on-dark">跨区域协同顺畅</span>
-            <span class="v-tag on-dark">数据不出当地保合规</span>
-            <span class="v-tag on-dark">异动控权防越权</span>
-          </div>
+          <div class="g-row-desc">各地系统按法规分开部署，但统一管理全球组织和通讯录；员工入转调离后，系统按角色自动开通或收回各系统权限。</div>
         </div>
       </div>
     </div>
