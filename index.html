@@ -155,6 +155,84 @@
   .legend-swatch { width: 16px; height: 10px; border-radius: 2px; display: inline-block; }
 
   /* ============================================================
+     P0：2027年人力域需求总览（全集团）
+     ============================================================ */
+  .ov-body {
+    flex: 1; margin-left: 20px; display: flex; flex-direction: column; gap: 11px; margin-top: 2px;
+  }
+  .ov-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ov-kpi {
+    background: #fff; border: 1px solid var(--border); border-left: 4.5px solid var(--navy);
+    border-radius: 6px; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .ov-kpi.orange { border-left-color: var(--orange); }
+  .ov-kpi.sky { border-left-color: #3B6CC4; }
+  .ov-kpi-l { display: flex; flex-direction: column; gap: 2px; }
+  .ov-kpi-l span { font-size: 11px; color: var(--gray-text); font-weight: 600; }
+  .ov-kpi-l b { font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .ov-kpi-l b small { font-size: 12px; font-weight: 600; color: var(--gray); margin-left: 3px; }
+  .ov-kpi-r {
+    font-size: 10.5px; font-weight: 600; color: var(--navy); background: var(--sky-bg);
+    padding: 4px 10px; border-radius: 4px; text-align: right; line-height: 1.3;
+  }
+  .ov-kpi.orange .ov-kpi-r { background: var(--peach-bg); color: #C2530A; }
+
+  .ov-charts { flex: 1; display: grid; grid-template-columns: 1.08fr 1.08fr 0.96fr; gap: 14px; min-height: 0; }
+  .ov-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 6px;
+    padding: 11px 14px; display: flex; flex-direction: column; gap: 7px; min-height: 0;
+  }
+  .ov-card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.6px; font-weight: 700; color: var(--navy);
+  }
+  .ov-card-head small { font-size: 10.2px; font-weight: 400; color: var(--gray); }
+  .ov-bars { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+  .ov-bar-row {
+    display: grid; grid-template-columns: 56px 1fr 38px; align-items: center; gap: 8px; font-size: 10.8px;
+  }
+  .ov-bar-row.pct { grid-template-columns: 60px 1fr 42px; }
+  .ov-bar-lbl { color: var(--gray-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ov-bar-track { height: 11px; background: #EEF2F7; border-radius: 999px; overflow: hidden; }
+  .ov-bar-fill { height: 100%; border-radius: 999px; background: var(--navy); }
+  .ov-bar-fill.s2 { background: #2D4E8C; }
+  .ov-bar-fill.s3 { background: #5B83C9; }
+  .ov-bar-fill.s4 { background: var(--sky); }
+  .ov-bar-fill.orange { background: var(--orange); }
+  .ov-bar-fill.gray { background: #94A3B8; }
+  .ov-bar-val { text-align: right; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; font-size: 10.6px; }
+  .ov-note { font-size: 10px; color: var(--gray); margin-top: 2px; }
+
+  /* 用工维度比例条 */
+  .emp-split { display: flex; height: 22px; border-radius: 4px; overflow: hidden; gap: 2px; margin-top: 2px; }
+  .emp-seg-a { background: var(--navy); color: #fff; font-size: 10.2px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .emp-seg-b { background: var(--orange); color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .emp-meta { display: flex; justify-content: space-between; font-size: 10.4px; color: var(--gray-text); margin-top: 2px; }
+  .prio-bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; margin: 4px 0 6px; }
+  .prio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .prio-box { background: var(--bg-page); border: 1px solid #E6EBF2; border-radius: 4px; padding: 6px 4px; text-align: center; }
+  .prio-box span { display: block; font-size: 10px; color: var(--gray); font-weight: 600; }
+  .prio-box b { display: block; font-size: 15px; color: var(--navy); font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .prio-box.p0 b { color: var(--orange); }
+
+  /* 底部痛点归因 */
+  .ov-pains {
+    background: var(--bg-page); border: 1px solid var(--border); border-radius: 6px;
+    padding: 9px 14px 11px; display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
+  }
+  .ov-pains-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--navy); }
+  .ov-pains-head small { font-size: 10px; font-weight: 400; color: var(--gray); }
+  .ov-pain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .ov-pain {
+    background: #fff; border: 1px solid #E2E8F0; border-radius: 5px; padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .ov-pain-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .ov-pain-top b { font-size: 11.4px; color: var(--navy); }
+  .ov-pain-top span { font-size: 10px; font-weight: 700; color: var(--orange); background: var(--peach-bg); padding: 1px 6px; border-radius: 3px; white-space: nowrap; }
+  .ov-pain p { font-size: 10.2px; color: var(--gray-text); line-height: 1.32; }
+
+  /* ============================================================
      P1：集团对 IT 的需求总览（双栏框 + 深藏蓝底座）
      ============================================================ */
   .p1-body { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-left: 20px; margin-top: 2px; }
@@ -311,15 +389,148 @@
 <body>
 
 <nav class="toolbar">
-  <a href="#p1">第 1 页：集团对 IT 需求</a>
-  <a href="#p2">第 2 页：BU 对 IT 需求</a>
-  <a href="#p3">第 3 页：交付路线图</a>
-  <a href="#p4">第 4 页：ASSC 对 IT 需求</a>
+  <a href="#p0">1 · 全集团总览</a>
+  <a href="#p1">2 · 集团对 IT</a>
+  <a href="#p2">3 · BU 对 IT</a>
+  <a href="#p3">4 · 交付路线图</a>
+  <a href="#p4">5 · ASSC 对 IT</a>
 </nav>
 
-<!-- ==================== 第 1 页：集团对 IT 的需求总览 ==================== -->
+<!-- ==================== 第 1 页：2027年人力域需求总览（全集团） ==================== -->
+<section class="slide-wrap" id="p0">
+  <div class="slide-caption"><span><b>第 1 页</b> · 2027年人力域需求总览（全集团 · 27规划汇总版 2026-12-22）</span><span>1280 × 720</span></div>
+  <div class="slide">
+    <div class="deco-navy"></div>
+    <div class="deco-orange"></div>
+    <div class="slide-header">
+      <div class="header-top">
+        <div class="slide-title">2027年人力域需求总览（全集团）</div>
+      </div>
+      <div class="title-rule"></div>
+    </div>
+
+    <div class="ov-body">
+      <!-- 顶部 3 KPI -->
+      <div class="ov-kpis">
+        <div class="ov-kpi">
+          <div class="ov-kpi-l"><span>有效业务诉求</span><b>399<small>条</small></b></div>
+          <div class="ov-kpi-r">大事项 51 项<br/>小需求 348 条</div>
+        </div>
+        <div class="ov-kpi sky">
+          <div class="ov-kpi-l"><span>三大核心域占比</span><b>64.4<small>%</small></b></div>
+          <div class="ov-kpi-r">绩效 / 基础人事 / 假勤<br/>合计 226 条</div>
+        </div>
+        <div class="ov-kpi orange">
+          <div class="ov-kpi-l"><span>P0 + P1 高优占比</span><b>45.3<small>%</small></b></div>
+          <div class="ov-kpi-r">已标注 342 条中<br/>高优共 155 条</div>
+        </div>
+      </div>
+
+      <!-- 中间 3 栏数据卡 -->
+      <div class="ov-charts">
+        <!-- 左：提出方诉求分布 -->
+        <div class="ov-card">
+          <div class="ov-card-head"><span>提出方诉求分布</span><small>共 464 条次（跨 BU 拆分）</small></div>
+          <div class="ov-bars">
+            <div class="ov-bar-row"><span class="ov-bar-lbl">GUS</span><div class="ov-bar-track"><div class="ov-bar-fill" style="width:100%"></div></div><span class="ov-bar-val">78</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">HSSC</span><div class="ov-bar-track"><div class="ov-bar-fill" style="width:93.6%"></div></div><span class="ov-bar-val">73</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">GFHSSC</span><div class="ov-bar-track"><div class="ov-bar-fill s2" style="width:70.5%"></div></div><span class="ov-bar-val">55</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">FBU</span><div class="ov-bar-track"><div class="ov-bar-fill s2" style="width:64.1%"></div></div><span class="ov-bar-val">50</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">GEU</span><div class="ov-bar-track"><div class="ov-bar-fill s3" style="width:50%"></div></div><span class="ov-bar-val">39</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">HCOE</span><div class="ov-bar-track"><div class="ov-bar-fill s3" style="width:39.7%"></div></div><span class="ov-bar-val">31</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">GF</span><div class="ov-bar-track"><div class="ov-bar-fill s4" style="width:29.5%"></div></div><span class="ov-bar-val">23</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">LBU / PBU</span><div class="ov-bar-track"><div class="ov-bar-fill s4" style="width:26.9%"></div></div><span class="ov-bar-val">各 21</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">ABU</span><div class="ov-bar-track"><div class="ov-bar-fill gray" style="width:23.1%"></div></div><span class="ov-bar-val">18</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">其他</span><div class="ov-bar-track"><div class="ov-bar-fill gray" style="width:70.5%"></div></div><span class="ov-bar-val">55</span></div>
+          </div>
+          <div class="ov-note">GUS、HSSC、GFHSSC、FBU 为前四大主力诉求方</div>
+        </div>
+
+        <!-- 中：正式员工模块集中度 -->
+        <div class="ov-card">
+          <div class="ov-card-head"><span>正式员工模块集中度</span><small>共 351 条</small></div>
+          <div class="ov-bars">
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">绩效</span><div class="ov-bar-track"><div class="ov-bar-fill orange" style="width:100%"></div></div><span class="ov-bar-val">32.2%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">基础人事</span><div class="ov-bar-track"><div class="ov-bar-fill orange" style="width:64.6%"></div></div><span class="ov-bar-val">20.8%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">假勤</span><div class="ov-bar-track"><div class="ov-bar-fill orange" style="width:35.4%"></div></div><span class="ov-bar-val">11.4%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">招聘</span><div class="ov-bar-track"><div class="ov-bar-fill s2" style="width:23.9%"></div></div><span class="ov-bar-val">7.7%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">全局</span><div class="ov-bar-track"><div class="ov-bar-fill s3" style="width:18.6%"></div></div><span class="ov-bar-val">6.0%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">编制</span><div class="ov-bar-track"><div class="ov-bar-fill s3" style="width:16.8%"></div></div><span class="ov-bar-val">5.4%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">薪酬</span><div class="ov-bar-track"><div class="ov-bar-fill s4" style="width:15.8%"></div></div><span class="ov-bar-val">5.1%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">其他</span><div class="ov-bar-track"><div class="ov-bar-fill gray" style="width:35.4%"></div></div><span class="ov-bar-val">11.4%</span></div>
+          </div>
+          <div class="ov-note">绩效、基础人事、假勤三大核心域合计占 64.4%</div>
+        </div>
+
+        <!-- 右：用工维度 + 提出方优先级 -->
+        <div class="ov-card" style="justify-content:space-between;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="ov-card-head"><span>用工维度分布</span><small>共 399 条</small></div>
+            <div class="emp-split">
+              <div class="emp-seg-a" style="width:88%">正式员工 88.0%</div>
+              <div class="emp-seg-b" style="width:12%">12%</div>
+            </div>
+            <div class="emp-meta">
+              <span>HRONE 核心：<b>351 条</b>（大事项 40）</span>
+              <span>OTWS 核心：<b>48 条</b>（大事项 11）</span>
+            </div>
+          </div>
+
+          <div style="height:1px;background:#EDF1F6;"></div>
+
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div class="ov-card-head"><span>提出方优先级分布</span><small>P0 + P1 占 45.3%</small></div>
+            <div class="prio-bar">
+              <div style="width:7.3%;background:var(--orange)"></div>
+              <div style="width:38.0%;background:var(--navy)"></div>
+              <div style="width:34.5%;background:#5B83C9"></div>
+              <div style="width:20.2%;background:#CBD5E1"></div>
+            </div>
+            <div class="prio-grid">
+              <div class="prio-box p0"><span>P0 紧急</span><b>25</b></div>
+              <div class="prio-box"><span>P1 高优</span><b>130</b></div>
+              <div class="prio-box"><span>P2 中优</span><b>118</b></div>
+              <div class="prio-box"><span>P3 低优</span><b>69</b></div>
+            </div>
+            <div class="ov-note">已标注 342 条（另有 57 条待确认优先级）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部：四大核心痛点归因 -->
+      <div class="ov-pains">
+        <div class="ov-pains-head"><span>核心痛点归因</span><small>基于 399 条需求原文高频主题（可多命中）</small></div>
+        <div class="ov-pain-grid">
+          <div class="ov-pain">
+            <div class="ov-pain-top"><b>01 系统能力补齐</b><span>147 条</span></div>
+            <p>配置、字段、规则、校验、权限及自定义能力完善。</p>
+          </div>
+          <div class="ov-pain">
+            <div class="ov-pain-top"><b>02 自动化打通</b><span>98 条</span></div>
+            <p>入职签约、资产领用、接口同步等跨系统流程自动串联。</p>
+          </div>
+          <div class="ov-pain">
+            <div class="ov-pain-top"><b>03 减手工与保合规</b><span>64 条</span></div>
+            <p>批量处理、到期/异常预警提醒、工时与工签合规管控。</p>
+          </div>
+          <div class="ov-pain">
+            <div class="ov-pain-top"><b>04 报表与导出</b><span>45 条</span></div>
+            <p>薪酬档案、台账、考勤批量导出与看板分析支撑。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-bar"></div>
+      <div class="footer-brand">纵腾集团<span>ZONGTENG GROUP</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第 2 页：集团对 IT 的需求总览 ==================== -->
 <section class="slide-wrap" id="p1">
-  <div class="slide-caption"><span><b>第 1 页（v5）</b> · 集团对 IT 的需求总览</span><span>1280 × 720</span></div>
+  <div class="slide-caption"><span><b>第 2 页</b> · 集团对 IT 的需求总览</span><span>1280 × 720</span></div>
   <div class="slide">
     <div class="deco-navy"></div>
     <div class="deco-orange"></div>
@@ -365,11 +576,16 @@
 
             <div class="g-row">
               <div class="g-row-title">招聘管理系统</div>
-              <div class="g-row-desc">自研全球统一招聘系统，贯通编制需求、职位发布（待定）、统一人才库、面试及 Offer 管理。</div>
+              <ol class="g-pts">
+                <li><b>简历管理：</b>汇总多渠道简历，自动查重并按 BU 锁定；支持多语言职位发布（待定）。</li>
+                <li><b>人才库管理：</b>沉淀集团统一人才库，复用历史面试评价并展示 MBTI 信息。</li>
+                <li><b>面试协同：</b>对接飞书日程与海外时区排期，内置面试评价表与 AI 面试纪要。</li>
+                <li><b>Offer 与入职衔接：</b>衔接已有 Offer 审批、电子签及入职流程。</li>
+              </ol>
               <div class="val-tags">
-                <span class="v-tag">编制到入职全链路打通</span>
+                <span class="v-tag">编制到入职全流程打通</span>
                 <span class="v-tag">候选人资产集团沉淀</span>
-                <span class="v-tag orange">海外招聘流程在线可控</span>
+                <span class="v-tag orange">防跨 BU 撞单</span>
               </div>
             </div>
           </div>
@@ -448,18 +664,18 @@
         <div class="p1-base-item">
           <div class="p1-base-top">
             <div class="g-row-title">表单自定义配置</div>
-            <div class="g-row-desc">支持表单与列表字段可视化配置，承接集团 / GOFO 84 条 OA 流程切换，满足常规业务流程自助调整需求。</div>
+            <div class="g-row-desc">HR 可拖拽调整表单与列表字段；同时承接集团 / GOFO 84 条 OA 流程切换。</div>
           </div>
           <div class="val-tags">
             <span class="v-tag on-dark">适配变化及个性化业务</span>
-            <span class="v-tag on-dark">常规调整 HR 自助配置</span>
+            <span class="v-tag on-dark">常规调整 HR 自己配</span>
             <span class="v-tag on-dark">减少重复开发投入</span>
           </div>
         </div>
         <div class="p1-base-item">
           <div class="p1-base-top">
             <div class="g-row-title">集团信息一体化 &amp; 权限自动化</div>
-            <div class="g-row-desc">多主体、多地合规部署下，实现全球组织统一管理与全球通讯录，实现人员异动后根据角色自动同步下游权限。</div>
+            <div class="g-row-desc">各地系统按法规分开部署，但统一管理全球组织和通讯录；员工入转调离后，系统按角色自动开通或收回各系统权限。</div>
           </div>
           <div class="val-tags">
             <span class="v-tag on-dark">跨区域协同顺畅</span>
@@ -477,9 +693,9 @@
   </div>
 </section>
 
-<!-- ==================== 第 2 页：BU 对 IT 的需求总览 ==================== -->
+<!-- ==================== 第 3 页：BU 对 IT 的需求总览 ==================== -->
 <section class="slide-wrap" id="p2">
-  <div class="slide-caption"><span><b>第 2 页（v5）</b> · BU 对 IT 的需求总览（左归属：GUS / GEU / FBU / 共性需求）</span><span>1280 × 720</span></div>
+  <div class="slide-caption"><span><b>第 3 页</b> · BU 对 IT 的需求总览（左归属：GUS / GEU / FBU / 共性需求）</span><span>1280 × 720</span></div>
   <div class="slide">
     <div class="deco-navy"></div>
     <div class="deco-orange"></div>
@@ -598,9 +814,9 @@
   </div>
 </section>
 
-<!-- ==================== 第 3 页：交付路线图 ==================== -->
+<!-- ==================== 第 4 页：交付路线图 ==================== -->
 <section class="slide-wrap" id="p3">
-  <div class="slide-caption"><span><b>第 3 页（v5）</b> · 2027 人力域重点项目交付路线图（集团深蓝 / BU 纵腾橙）</span><span>1280 × 720</span></div>
+  <div class="slide-caption"><span><b>第 4 页</b> · 2027 人力域重点项目交付路线图（集团深蓝 / BU 纵腾橙）</span><span>1280 × 720</span></div>
   <div class="slide">
     <div class="deco-navy"></div>
     <div class="deco-orange"></div>
@@ -700,9 +916,9 @@
   </div>
 </section>
 
-<!-- ==================== 第 4 页：ASSC 对 IT 的需求总览 ==================== -->
+<!-- ==================== 第 5 页：ASSC 对 IT 的需求总览 ==================== -->
 <section class="slide-wrap" id="p4">
-  <div class="slide-caption"><span><b>第 4 页</b> · ASSC 对 IT 的需求总览（统一官方 5 色与第 1 页风格）</span><span>1280 × 720</span></div>
+  <div class="slide-caption"><span><b>第 5 页</b> · ASSC 对 IT 的需求总览</span><span>1280 × 720</span></div>
   <div class="slide">
     <div class="deco-navy"></div>
     <div class="deco-orange"></div>
