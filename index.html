@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2027 战略会汇报 PPT · HTML 预览稿（v5）</title>
+<style>
+  :root {
+    --navy: #0E1D49;
+    --navy-2: #0F2952;
+    --slate-head: #34465F;
+    --sky: #ADC8F9;
+    --sky-bg: #EEF4FD;
+    --orange: #ED7422;
+    --peach: #FBE5D5;
+    --peach-bg: #FFF7F1;
+    --gray: #808080;
+    --gray-text: #526071;
+    --border: #DCE3EC;
+    --bg-soft: #E8EEF5;
+    --bg-page: #F5F7FA;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: #1C2331;
+    color: #1A2433;
+    padding: 28px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    background: rgba(14, 29, 73, 0.94);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    font-size: 13px;
+  }
+  .toolbar a {
+    color: #DCE6F7;
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 999px;
+    transition: all 0.15s;
+  }
+  .toolbar a:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .toolbar .hint { color: #ADC8F9; font-size: 12px; margin-left: 6px; }
+
+  .slide-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 1280px;
+    max-width: 100%;
+  }
+  .slide-caption {
+    color: #CBD5E1;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 4px;
+  }
+  .slide-caption b { color: #FBE5D5; }
+
+  /* 标准 16:9 画布 (1280 x 720) */
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    border-radius: 4px;
+    padding: 30px 54px 60px 54px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 左上角纵腾品牌斜角装饰 */
+  .deco-navy {
+    position: absolute; left: -34px; top: -16px; width: 66px; height: 66px;
+    background: var(--navy); transform: rotate(45deg); border-radius: 10px;
+  }
+  .deco-orange {
+    position: absolute; left: 16px; top: -28px; width: 38px; height: 38px;
+    background: var(--orange); transform: rotate(45deg); border-radius: 6px;
+  }
+
+  /* 顶部标题区 */
+  .slide-header { padding-left: 20px; margin-bottom: 12px; }
+  .header-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .slide-title { font-size: 25px; font-weight: 700; color: var(--navy); letter-spacing: 0.2px; line-height: 1.2; }
+  .title-rule { margin-top: 9px; height: 1.5px; background: var(--border); position: relative; }
+  .title-rule::before {
+    content: ""; position: absolute; left: 0; top: -0.75px;
+    width: 96px; height: 3px; background: var(--orange);
+  }
+  .slide-sub { margin-top: 8px; font-size: 12.5px; color: var(--gray-text); display: flex; align-items: center; justify-content: space-between; }
+
+  /* 底部横条 + 品牌标识 */
+  .slide-footer {
+    position: absolute; left: 54px; right: 54px; bottom: 22px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .footer-bar { flex: 1; height: 7px; background: var(--navy); }
+  .footer-brand { font-size: 13px; font-weight: 800; color: var(--navy); letter-spacing: 1px; white-space: nowrap; }
+  .footer-brand span { display: block; font-size: 7.5px; font-weight: 600; letter-spacing: 1.4px; color: var(--gray); margin-top: 1px; }
+
+  /* 价值短标签 */
+  .val-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+  .v-tag {
+    display: inline-flex; align-items: center; height: 20px; padding: 0 8px;
+    border-radius: 999px; font-size: 10.4px; font-weight: 600;
+    background: var(--sky-bg); color: var(--navy); border: 1px solid #D3E1F8;
+    white-space: nowrap;
+  }
+  .v-tag.orange { background: var(--peach-bg); color: #C2530A; border: 1px solid #F4D2BA; }
+  .v-tag.on-dark {
+    background: rgba(173, 200, 249, 0.16); color: #E8F0FE;
+    border: 1px solid rgba(173, 200, 249, 0.35);
+  }
+
+  .legend-inline { display: flex; align-items: center; gap: 14px; font-size: 11.5px; color: var(--gray-text); }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-swatch { width: 16px; height: 10px; border-radius: 2px; display: inline-block; }
+
+  /* ============================================================
+     P1：集团对 IT 的需求总览（双栏框 + 深藏蓝底座）
+     ============================================================ */
+  .p1-body { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-left: 20px; margin-top: 2px; }
+  .p1-top { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .group-box { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+  .group-bar {
+    height: 36px; color: #fff; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 14px; font-weight: 700;
+  }
+  .group-bar.accent-navy { background: var(--navy); }
+  .group-bar.accent-orange { background: var(--slate-head); border-left: 5px solid var(--orange); }
+  .group-bar small { font-size: 11px; font-weight: 400; color: #DCE6F7; }
+  .group-rows { flex: 1; display: flex; flex-direction: column; }
+  .g-row {
+    flex: 1; padding: 11px 16px; border-bottom: 1px solid #EDF1F6;
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  }
+  .g-row:nth-child(even) { background: #FAFBFD; }
+  .g-row:last-child { border-bottom: none; }
+  .g-row-title { font-size: 14.2px; font-weight: 700; color: var(--navy); }
+  .g-row-desc { font-size: 11.8px; line-height: 1.44; color: var(--gray-text); }
+
+  .p1-base {
+    border-radius: 6px; background: var(--navy);
+    display: grid; grid-template-columns: 142px 1fr 1fr;
+    overflow: hidden; height: 112px;
+  }
+  .p1-base-head {
+    background: rgba(255,255,255,0.06);
+    border-right: 1px solid rgba(255,255,255,0.14);
+    border-left: 5px solid var(--orange);
+    display: flex; flex-direction: column; justify-content: center; padding: 0 18px;
+  }
+  .p1-base-head b { font-size: 14.5px; color: #fff; }
+  .p1-base-head span { font-size: 11px; color: var(--sky); margin-top: 3px; }
+  .p1-base-item {
+    padding: 13px 18px; display: flex; flex-direction: column; justify-content: space-between;
+    gap: 6px; border-right: 1px solid rgba(255,255,255,0.14);
+  }
+  .p1-base-item:last-child { border-right: none; }
+  .p1-base-top { display: flex; flex-direction: column; gap: 5px; }
+  .p1-base-item .g-row-title { font-size: 13.5px; color: #fff; }
+  .p1-base-item .g-row-desc { font-size: 11.4px; color: #CFD9EB; line-height: 1.38; }
+
+  /* ============================================================
+     P2：BU 对 IT 的需求总览（左归属：GUS / GEU / FBU / 共性需求）
+     ============================================================ */
+  .p2-table {
+    margin-left: 20px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .p2-head, .p2-row {
+    display: grid;
+    grid-template-columns: 92px 192px 1fr 226px;
+    align-items: center;
+    padding: 0 14px;
+    gap: 12px;
+  }
+  .p2-head {
+    height: 32px;
+    background: var(--slate-head);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .p2-rows { flex: 1; display: flex; flex-direction: column; }
+  .p2-row {
+    flex: 1;
+    border-bottom: 1px solid #EDF1F6;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+  .p2-row.tall { flex: 1.48; }
+  .p2-row.group-start { border-top: 1.5px solid #CFD8E5; }
+  .p2-row:nth-child(even) { background: #FAFBFD; }
+  .p2-row:last-child { border-bottom: none; }
+
+  .owner-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 68px; height: 22px; border-radius: 3px;
+    font-size: 10.8px; font-weight: 700; white-space: nowrap;
+  }
+  .owner-gus { background: var(--navy); color: #fff; }
+  .owner-geu { background: #3B6CC4; color: #fff; }
+  .owner-fbu { background: var(--slate-head); color: #fff; }
+  .owner-common { background: var(--orange); color: #fff; }
+
+  .p2-name { font-weight: 700; color: var(--navy); font-size: 12.2px; line-height: 1.3; }
+  .p2-desc { color: var(--gray-text); font-size: 10.8px; line-height: 1.34; }
+  .p2-desc ol { padding-left: 15px; display: flex; flex-direction: column; gap: 1px; }
+  .p2-vals { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .p2-vals .v-tag { height: 18px; padding: 0 7px; font-size: 9.6px; }
+
+  /* ============================================================
+     P3：2027 交付路线图（集团统一深蓝 / BU 统一纵腾橙）
+     ============================================================ */
+  .rm-wrap { margin-left: 20px; flex: 1; display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
+  .rm-grid-head { display: grid; grid-template-columns: 162px repeat(4, 1fr); gap: 12px; align-items: end; padding-bottom: 2px; }
+  .rm-grid-head .lbl { font-size: 12px; color: var(--gray); padding-left: 10px; padding-bottom: 6px; }
+  .q-head { padding-bottom: 6px; border-bottom: 3.5px solid var(--navy); font-size: 12px; color: var(--gray); }
+  .q-head b { font-size: 16px; color: var(--navy); margin-right: 6px; }
+  .q-head.q2 { border-color: var(--navy); }
+  .q-head.q3 { border-color: var(--orange); }
+  .q-head.q4 { border-color: var(--orange); }
+
+  .rm-milestone { display: grid; grid-template-columns: 162px repeat(4, 1fr); gap: 12px; align-items: center; height: 42px; }
+  .rm-milestone .lbl { font-size: 13.5px; font-weight: 700; color: var(--navy); padding-left: 10px; }
+
+  .rm-lane {
+    border: 1px solid var(--border); border-radius: 6px;
+    display: grid; grid-template-columns: 162px 1fr; background: #fff; flex: 1;
+  }
+  .rm-lane.base { background: var(--bg-page); border-style: dashed; flex: 0.78; }
+  .rm-lane-lbl {
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: center;
+    padding-left: 16px; position: relative;
+  }
+  .rm-lane-lbl::before {
+    content: ""; width: 10px; height: 10px; border-radius: 2px;
+    background: var(--navy); position: absolute; left: 14px; top: 50%; transform: translateY(-10px);
+  }
+  .rm-lane-lbl.c-orange::before { background: var(--orange); }
+  .rm-lane-lbl.c-gray::before { background: var(--gray); }
+  .rm-lane-lbl b { font-size: 13.5px; color: var(--navy); padding-left: 18px; }
+  .rm-lane-lbl span { font-size: 11px; color: var(--gray); padding-left: 18px; margin-top: 2px; }
+
+  .rm-track { position: relative; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .rm-row { position: relative; height: 32px; width: 100%; }
+  .rm-bar {
+    position: absolute; top: 0; height: 32px; border-radius: 5px;
+    display: flex; align-items: center; padding: 0 14px;
+    font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap;
+  }
+  .rm-bar.navy { background: var(--navy); }
+  .rm-bar.orange { background: var(--orange); }
+  .rm-bar.white {
+    background: #fff; color: var(--navy); border: 1px solid var(--border);
+    height: 28px; font-size: 11.5px;
+  }
+  .base-row { display: flex; align-items: center; gap: 10px; height: 28px; }
+  .base-row .blbl { font-size: 11.5px; color: var(--gray); width: 64px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<nav class="toolbar">
+  <a href="#p1">第 1 页：集团对 IT 需求</a>
+  <a href="#p2">第 2 页：BU 对 IT 需求</a>
+  <a href="#p3">第 3 页：交付路线图</a>
+  <span class="hint">v5 · 已备份 v4</span>
+</nav>
+
+<!-- ==================== 第 1 页：集团对 IT 的需求总览 ==================== -->
+<section class="slide-wrap" id="p1">
+  <div class="slide-caption"><span><b>第 1 页（v5）</b> · 集团对 IT 的需求总览</span><span>1280 × 720</span></div>
+  <div class="slide">
+    <div class="deco-navy"></div>
+    <div class="deco-orange"></div>
+    <div class="slide-header">
+      <div class="header-top">
+        <div class="slide-title">集团对 IT 的需求总览</div>
+      </div>
+      <div class="title-rule"></div>
+    </div>
+
+    <div class="p1-body">
+      <div class="p1-top">
+        <!-- 左：组织与人才（3 项） -->
+        <div class="group-box">
+          <div class="group-bar accent-navy">
+            <span>组织与人才</span>
+            <small>3 项</small>
+          </div>
+          <div class="group-rows">
+            <div class="g-row">
+              <div class="g-row-title">组织能力线上化</div>
+              <div class="g-row-desc">支撑约 110 个管理单元在线完成组织结构、人才密度与文化氛围评估，并能自动同步编制与盘点数据。</div>
+              <div class="val-tags">
+                <span class="v-tag">固化评估流程与标准</span>
+                <span class="v-tag">解放 BP 填表工作量</span>
+                <span class="v-tag">聚焦诊断与改进</span>
+              </div>
+            </div>
+
+            <div class="g-row">
+              <div class="g-row-title">岗职位体系标准化</div>
+              <div class="g-row-desc">实现职位与职序、职族、职类及职级的关联管理；支持根据组织、职类职级规范职位命名。</div>
+              <div class="val-tags">
+                <span class="v-tag">同一岗位能横向对比</span>
+                <span class="v-tag">组织盘点有统一基准</span>
+                <span class="v-tag">招聘与定薪标准可落地</span>
+              </div>
+            </div>
+
+            <div class="g-row">
+              <div class="g-row-title">招聘管理系统</div>
+              <div class="g-row-desc">自研全球统一招聘系统，贯通编制需求、职位发布（待定）、统一人才库、面试及 Offer 管理。</div>
+              <div class="val-tags">
+                <span class="v-tag">编制到入职全链路打通</span>
+                <span class="v-tag">候选人资产集团沉淀</span>
+                <span class="v-tag orange">海外招聘流程在线可控</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右：薪酬与预算（4 项 · 按最新顺序） -->
+        <div class="group-box">
+          <div class="group-bar accent-orange">
+            <span>薪酬与预算</span>
+            <small>4 项</small>
+          </div>
+          <div class="group-rows">
+            <div class="g-row">
+              <div class="g-row-title">定薪流程线上化</div>
+              <div class="g-row-desc">结合候选人历史薪酬与集团薪酬标准制定定薪方案，线上记录方案及审批留痕，结果自动回写 Offer。</div>
+              <div class="val-tags">
+                <span class="v-tag orange">定薪有依据可追溯</span>
+                <span class="v-tag">审批至 Offer 自动同步</span>
+                <span class="v-tag">沉淀真实定薪数据</span>
+              </div>
+            </div>
+
+            <div class="g-row">
+              <div class="g-row-title">非人力成本及操作工预算</div>
+              <div class="g-row-desc">对接 OTWS 劳务工系统获取操作工历史薪酬（待定），测算操作工预算并与正式员工预算自动合并。</div>
+              <div class="val-tags">
+                <span class="v-tag orange">统一全球预算填报口径</span>
+                <span class="v-tag">历史基准自动带出</span>
+                <span class="v-tag">与正式编制预算合并</span>
+              </div>
+            </div>
+
+            <div class="g-row">
+              <div class="g-row-title">奖金分配平台</div>
+              <div class="g-row-desc">支持 COE 导入初始调薪及年终奖建议值，实现分层分配与内部腾挪、超包及异动校验、审批留痕与结果同步。</div>
+              <div class="val-tags">
+                <span class="v-tag orange">告别多版本线下核对</span>
+                <span class="v-tag">分层权限保护薪资隐私</span>
+                <span class="v-tag">超包与异动校验留痕</span>
+              </div>
+            </div>
+
+            <div class="g-row">
+              <div class="g-row-title">全球薪酬核算自动化</div>
+              <div class="g-row-desc">围绕合同主体适配多国薪酬规则，打通社保增减员、公积金明细、浮动数据审批、个税申报及银行报盘发薪流程。</div>
+              <div class="val-tags">
+                <span class="v-tag orange">适配多国薪酬规则</span>
+                <span class="v-tag orange">社保至发薪全流程线上化</span>
+                <span class="v-tag">缩短算薪周期、降错漏</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下：信息化底座横向通栏（深藏蓝反白） -->
+      <div class="p1-base">
+        <div class="p1-base-head">
+          <b>信息化底座</b>
+          <span>横向支撑 · 2 项</span>
+        </div>
+        <div class="p1-base-item">
+          <div class="p1-base-top">
+            <div class="g-row-title">表单自定义配置</div>
+            <div class="g-row-desc">支持表单与列表字段可视化配置，承接集团 / GOFO 84 条 OA 流程切换，满足常规业务流程自助调整需求。</div>
+          </div>
+          <div class="val-tags">
+            <span class="v-tag on-dark">适配变化及个性化业务</span>
+            <span class="v-tag on-dark">常规调整 HR 自助配置</span>
+            <span class="v-tag on-dark">减少重复开发投入</span>
+          </div>
+        </div>
+        <div class="p1-base-item">
+          <div class="p1-base-top">
+            <div class="g-row-title">集团信息一体化 &amp; 权限自动化</div>
+            <div class="g-row-desc">多主体、多地合规部署下，实现全球组织统一管理与全球通讯录，实现人员异动后根据角色自动同步下游权限。</div>
+          </div>
+          <div class="val-tags">
+            <span class="v-tag on-dark">跨区域协同顺畅</span>
+            <span class="v-tag on-dark">数据不出当地保合规</span>
+            <span class="v-tag on-dark">异动控权防越权</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-bar"></div>
+      <div class="footer-brand">纵腾集团<span>ZONGTENG GROUP</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第 2 页：BU 对 IT 的需求总览 ==================== -->
+<section class="slide-wrap" id="p2">
+  <div class="slide-caption"><span><b>第 2 页（v5）</b> · BU 对 IT 的需求总览（左归属：GUS / GEU / FBU / 共性需求）</span><span>1280 × 720</span></div>
+  <div class="slide">
+    <div class="deco-navy"></div>
+    <div class="deco-orange"></div>
+    <div class="slide-header">
+      <div class="header-top">
+        <div class="slide-title">BU 对 IT 的需求总览（FBU / GUS / GEU）</div>
+        <div class="legend-inline">
+          <div class="legend-item"><span class="legend-swatch" style="background:var(--navy)"></span>GUS</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#3B6CC4"></span>GEU</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:var(--slate-head)"></span>FBU</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:var(--orange)"></span>共性需求</div>
+        </div>
+      </div>
+      <div class="title-rule"></div>
+    </div>
+
+    <div class="p2-table">
+      <div class="p2-head">
+        <div>归属</div>
+        <div>重点事项</div>
+        <div>内容说明</div>
+        <div>核心价值</div>
+      </div>
+      <div class="p2-rows">
+        <!-- GUS (3) -->
+        <div class="p2-row">
+          <div><span class="owner-pill owner-gus">GUS</span></div>
+          <div class="p2-name">新考勤机对接 &amp; 分段工时统计</div>
+          <div class="p2-desc">完成新考勤机对接，实现签入签出卡判断、工时累加、自动判断加班并输出报表。</div>
+          <div class="p2-vals"><span class="v-tag">设备直连免导表</span><span class="v-tag">工时加班自动核算</span></div>
+        </div>
+        <div class="p2-row">
+          <div><span class="owner-pill owner-gus">GUS</span></div>
+          <div class="p2-name">分段打卡全流程管理</div>
+          <div class="p2-desc">面向站点多次进出仓、穿插居家办公场景，打通班次、排班、审批流程、工时核算与报表管理。</div>
+          <div class="p2-vals"><span class="v-tag">适配复杂作业场景</span><span class="v-tag">全链路口径统一</span></div>
+        </div>
+        <div class="p2-row">
+          <div><span class="owner-pill owner-gus">GUS</span></div>
+          <div class="p2-name">供应商考核管理</div>
+          <div class="p2-desc">延伸 Onsite 管理、违规押金自动扣款、供应商分级考核、劳务工星级评定、旺季供给统计与标准文件库管理。</div>
+          <div class="p2-vals"><span class="v-tag">评级与违规可管</span><span class="v-tag">旺季供给可视</span></div>
+        </div>
+
+        <!-- GEU (2) -->
+        <div class="p2-row group-start">
+          <div><span class="owner-pill owner-geu">GEU</span></div>
+          <div class="p2-name">外派结合考勤管理</div>
+          <div class="p2-desc">明确仅外派员工享有探亲假资格，并支持外派后假期余额跨主体/规则转移。</div>
+          <div class="p2-vals"><span class="v-tag">资格规则精准管控</span><span class="v-tag">减少人工核对</span></div>
+        </div>
+        <div class="p2-row">
+          <div><span class="owner-pill owner-geu">GEU</span></div>
+          <div class="p2-name">考勤应用工时核算</div>
+          <div class="p2-desc">完成多国考勤规则适配，重点落地法国周超加班等当地合规流程管控。</div>
+          <div class="p2-vals"><span class="v-tag orange">规避当地劳工合规风险</span></div>
+        </div>
+
+        <!-- FBU (4) -->
+        <div class="p2-row group-start">
+          <div><span class="owner-pill owner-fbu">FBU</span></div>
+          <div class="p2-name">学习与考试平台</div>
+          <div class="p2-desc">建设通用型培训考试管理能力，覆盖课程、签到、考试与学习档案，并支撑储备仓长等培养项目。</div>
+          <div class="p2-vals"><span class="v-tag">培训过程留痕</span><span class="v-tag">支撑梯队培养</span></div>
+        </div>
+        <div class="p2-row">
+          <div><span class="owner-pill owner-fbu">FBU</span></div>
+          <div class="p2-name">精细化环节工时管理</div>
+          <div class="p2-desc">记录外包工在各作业环节的工时投入，输出精细化工时分析数据。</div>
+          <div class="p2-vals"><span class="v-tag">识别效率短板</span><span class="v-tag">提升整体人效</span></div>
+        </div>
+        <div class="p2-row">
+          <div><span class="owner-pill owner-fbu">FBU</span></div>
+          <div class="p2-name">考勤合规管控</div>
+          <div class="p2-desc">依托全球规则配置中心，按国家/地区设定工时与加班阈值（硬拦截、预警、特批），贯通申请校验、工时监控及风险通知。</div>
+          <div class="p2-vals"><span class="v-tag orange">超工时风险事前拦截</span><span class="v-tag orange">海外合规可控</span></div>
+        </div>
+        <div class="p2-row">
+          <div><span class="owner-pill owner-fbu">FBU</span></div>
+          <div class="p2-name">考勤 T+1 确认</div>
+          <div class="p2-desc">T+1 自动推送前一日考勤结果，无异常一键确认，有异常直接发起补卡/请假等流程处理；未确认自动分级升级催办并留痕入核算。</div>
+          <div class="p2-vals"><span class="v-tag">异常日清不堆积</span><span class="v-tag">减少封存前催办</span></div>
+        </div>
+
+        <!-- 共性需求 (2) -->
+        <div class="p2-row tall group-start">
+          <div><span class="owner-pill owner-common">共性需求</span></div>
+          <div class="p2-name">供应商管理端到端</div>
+          <div class="p2-desc">
+            <ol>
+              <li>突破三级组织架构限制；支持多阶梯报价与加班规则配置，满足全球劳务工工时、OT 及账单核算；拆分派遣与排班流程。</li>
+              <li>实现劳务工对账线上化并支持自动发起报账。</li>
+              <li>建设移动端和管理报表，打通前端供应商引入流程。</li>
+            </ol>
+          </div>
+          <div class="p2-vals"><span class="v-tag orange">现场用工调配灵活</span><span class="v-tag orange">结算与协同提效</span><span class="v-tag">支撑管理决策</span></div>
+        </div>
+        <div class="p2-row tall">
+          <div><span class="owner-pill owner-common">共性需求</span></div>
+          <div class="p2-name">数据分析及通知</div>
+          <div class="p2-desc">
+            <ol>
+              <li><b>招聘触达：</b>招聘达成/编制/入职与人才库周报；<b>人事触达：</b>人员结构与流失率、干部满编/流动/晋升及管幅。</li>
+              <li><b>考勤触达：</b>日报、月报、工时统计分析；<b>绩效触达：</b>提交率、月度波动与绩效分析看板。</li>
+            </ol>
+          </div>
+          <div class="p2-vals"><span class="v-tag orange">管理数据自动触达</span><span class="v-tag">减少人工导表</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-bar"></div>
+      <div class="footer-brand">纵腾集团<span>ZONGTENG GROUP</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第 3 页：交付路线图 ==================== -->
+<section class="slide-wrap" id="p3">
+  <div class="slide-caption"><span><b>第 3 页（v5）</b> · 2027 人力域重点项目交付路线图（集团深蓝 / BU 纵腾橙）</span><span>1280 × 720</span></div>
+  <div class="slide">
+    <div class="deco-navy"></div>
+    <div class="deco-orange"></div>
+    <div class="slide-header">
+      <div class="header-top">
+        <div class="slide-title">2027 人力域重点项目交付路线图（全集团）</div>
+        <div class="legend-inline">
+          <div class="legend-item"><span class="legend-swatch" style="background:var(--navy)"></span>集团重点项目</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:var(--orange)"></span>BU 重点项目</div>
+        </div>
+      </div>
+      <div class="title-rule"></div>
+      <div class="slide-sub">
+        <span>从「上系统」到「提效率」：Q1 稳住 HRONE 底座，全年分批推进提效、核算与合规闭环</span>
+      </div>
+    </div>
+
+    <div class="rm-wrap">
+      <div class="rm-grid-head">
+        <div class="lbl">业务主线</div>
+        <div class="q-head"><b>Q1</b>1-3 月 · 夯实底座</div>
+        <div class="q-head q2"><b>Q2</b>4-6 月 · 关键上线</div>
+        <div class="q-head q3"><b>Q3</b>7-9 月 · 扩面提效</div>
+        <div class="q-head q4"><b>Q4</b>10-12 月 · 闭环收口</div>
+      </div>
+
+      <div class="rm-milestone">
+        <div class="lbl">全域里程碑</div>
+        <div style="position:relative;height:34px;grid-column:2/6;">
+          <div class="rm-bar navy" style="left:0;width:24%;height:34px;">HRONE 交付（人事/考勤/薪酬）</div>
+        </div>
+      </div>
+
+      <div class="rm-lane">
+        <div class="rm-lane-lbl"><b>组织与人才</b><span>选 · 用 · 育</span></div>
+        <div class="rm-track">
+          <div class="rm-row">
+            <div class="rm-bar navy" style="left:0%;width:24%;">组织能力线上化&amp;岗职位标准化</div>
+            <div class="rm-bar navy" style="left:25.5%;width:35.5%;">招聘管理系统</div>
+            <div class="rm-bar navy" style="left:62.5%;width:37.5%;">学习与考试平台</div>
+          </div>
+          <div class="rm-row">
+            <div class="rm-bar navy" style="left:0%;width:24%;">管理者&amp;员工自助</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rm-lane">
+        <div class="rm-lane-lbl"><b>薪酬与预算</b><span>管钱 · 算钱</span></div>
+        <div class="rm-track">
+          <div class="rm-row">
+            <div class="rm-bar navy" style="left:36%;width:64%;">全球薪酬核算自动化</div>
+          </div>
+          <div class="rm-row">
+            <div class="rm-bar navy" style="left:0%;width:24%;">定薪流程线上化</div>
+            <div class="rm-bar navy" style="left:25.5%;width:24%;">奖金分配平台</div>
+            <div class="rm-bar navy" style="left:51%;width:49%;">非人力成本及操作工预算</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rm-lane">
+        <div class="rm-lane-lbl c-orange"><b>用工与考勤</b><span>外包 · 合规</span></div>
+        <div class="rm-track">
+          <div class="rm-row">
+            <div class="rm-bar orange" style="left:0%;width:74.5%;">供应商管理端到端</div>
+          </div>
+          <div class="rm-row">
+            <div class="rm-bar orange" style="left:11%;width:44%;">考勤合规管控、法国周超加班、考勤 T+1 确认</div>
+          </div>
+          <div class="rm-row">
+            <div class="rm-bar orange" style="left:62.5%;width:37.5%;">国内操作工外包管理系统</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rm-lane base">
+        <div class="rm-lane-lbl c-gray"><b>全年持续建设</b><span>底座 · 演进</span></div>
+        <div class="rm-track">
+          <div class="base-row">
+            <span class="blbl">基础底座</span>
+            <div class="rm-bar white" style="position:static;width:270px;">多语言 &amp; 表单自定义配置专项</div>
+            <div class="rm-bar white" style="position:static;width:290px;">集团信息一体化及权限自动化</div>
+          </div>
+          <div class="base-row">
+            <span class="blbl">持续演进</span>
+            <div class="rm-bar white" style="position:static;width:190px;">HRONE 机器人专项</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-bar"></div>
+      <div class="footer-brand">纵腾集团<span>ZONGTENG GROUP</span></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
