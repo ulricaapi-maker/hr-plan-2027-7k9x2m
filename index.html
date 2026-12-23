@@ -170,18 +170,20 @@
   .group-bar small { font-size: 11px; font-weight: 400; color: #DCE6F7; }
   .group-rows { flex: 1; display: flex; flex-direction: column; }
   .g-row {
-    flex: 1; padding: 11px 16px; border-bottom: 1px solid #EDF1F6;
-    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    flex: 1; padding: 8px 15px; border-bottom: 1px solid #EDF1F6;
+    display: flex; flex-direction: column; justify-content: center; gap: 3.5px;
   }
   .g-row:nth-child(even) { background: #FAFBFD; }
   .g-row:last-child { border-bottom: none; }
-  .g-row-title { font-size: 14.2px; font-weight: 700; color: var(--navy); }
-  .g-row-desc { font-size: 11.8px; line-height: 1.44; color: var(--gray-text); }
+  .g-row-title { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+  .g-row-desc { font-size: 11px; line-height: 1.36; color: var(--gray-text); }
+  .g-pts { padding-left: 16px; display: flex; flex-direction: column; gap: 1.5px; font-size: 10.6px; line-height: 1.32; color: var(--gray-text); }
+  .g-pts b { color: var(--navy); font-weight: 600; }
 
   .p1-base {
     border-radius: 6px; background: var(--navy);
     display: grid; grid-template-columns: 142px 1fr 1fr;
-    overflow: hidden; height: 112px;
+    overflow: hidden; height: 104px; flex-shrink: 0;
   }
   .p1-base-head {
     background: rgba(255,255,255,0.06);
@@ -339,7 +341,11 @@
           <div class="group-rows">
             <div class="g-row">
               <div class="g-row-title">组织能力线上化</div>
-              <div class="g-row-desc">支撑约 110 个管理单元在线完成组织结构、人才密度与文化氛围评估，并能自动同步编制与盘点数据。</div>
+              <ol class="g-pts">
+                <li><b>组织结构：</b>核对部门职责、组织架构及岗位编制是否对应合理。</li>
+                <li><b>人才密度：</b>自动同步关键岗位、人才盘点及梯队数据，直接支撑评估。</li>
+                <li><b>文化氛围：</b>汇总满意度、敬业度问卷及人才标签，呈现部门文化氛围情况。</li>
+              </ol>
               <div class="val-tags">
                 <span class="v-tag">固化评估流程与标准</span>
                 <span class="v-tag">解放 BP 填表工作量</span>
@@ -378,7 +384,11 @@
           <div class="group-rows">
             <div class="g-row">
               <div class="g-row-title">定薪流程线上化</div>
-              <div class="g-row-desc">结合候选人历史薪酬与集团薪酬标准制定定薪方案，线上记录方案及审批留痕，结果自动回写 Offer。</div>
+              <ol class="g-pts">
+                <li><b>方案版本留痕：</b>支持测算多版定薪方案，版本全程记录留痕。</li>
+                <li><b>特批线上留存：</b>超 CR 值（高于对应岗位薪酬标准）走线上特批，审批意见完整保存。</li>
+                <li><b>数据自动流转：</b>定薪结果自动同步至 Offer，并联动后续调薪等环节。</li>
+              </ol>
               <div class="val-tags">
                 <span class="v-tag orange">定薪有依据可追溯</span>
                 <span class="v-tag">审批至 Offer 自动同步</span>
@@ -388,7 +398,10 @@
 
             <div class="g-row">
               <div class="g-row-title">非人力成本及操作工预算</div>
-              <div class="g-row-desc">对接 OTWS 劳务工系统获取操作工历史薪酬（待定），测算操作工预算并与正式员工预算自动合并。</div>
+              <ol class="g-pts">
+                <li><b>非人力成本测算线上化：</b>按人头测算的各项非人力成本科目，根据公式自动计算。</li>
+                <li><b>操作工预算线上化：</b>对接 OTWS 获取操作工历史薪酬（待定），完成操作工预算编制并与正式员工预算合并。</li>
+              </ol>
               <div class="val-tags">
                 <span class="v-tag orange">统一全球预算填报口径</span>
                 <span class="v-tag">历史基准自动带出</span>
@@ -397,8 +410,12 @@
             </div>
 
             <div class="g-row">
-              <div class="g-row-title">奖金分配平台</div>
-              <div class="g-row-desc">支持 COE 导入初始调薪及年终奖建议值，实现分层分配与内部腾挪、超包及异动校验、审批留痕与结果同步。</div>
+              <div class="g-row-title">奖金分配平台（奖金 &amp; 调薪包）</div>
+              <ol class="g-pts">
+                <li><b>初版方案导入：</b>支持 COE 导入奖金及调薪包初版方案。</li>
+                <li><b>多层级拆分与合并：</b>支持调薪包、奖金包按部门逐级拆分下发及汇总合并。</li>
+                <li><b>规则化校验管控：</b>内置金额调整规则、超包校验及特批流程，过程留痕。</li>
+              </ol>
               <div class="val-tags">
                 <span class="v-tag orange">告别多版本线下核对</span>
                 <span class="v-tag">分层权限保护薪资隐私</span>
@@ -408,7 +425,10 @@
 
             <div class="g-row">
               <div class="g-row-title">全球薪酬核算自动化</div>
-              <div class="g-row-desc">围绕合同主体适配多国薪酬规则，打通社保增减员、公积金明细、浮动数据审批、个税申报及银行报盘发薪流程。</div>
+              <ol class="g-pts">
+                <li><b>发薪全流程线上化：</b>打通社保增减员、公积金明细、个税申报及银行报盘发薪环节。</li>
+                <li><b>浮动数据直连算薪：</b>业务提成等浮动工资在 HRONE 线上管理，审批后直接对接算薪环节。</li>
+              </ol>
               <div class="val-tags">
                 <span class="v-tag orange">适配多国薪酬规则</span>
                 <span class="v-tag orange">社保至发薪全流程线上化</span>
@@ -488,7 +508,7 @@
         <div class="p2-row">
           <div><span class="owner-pill owner-gus">GUS</span></div>
           <div class="p2-name">新考勤机对接 &amp; 分段工时统计</div>
-          <div class="p2-desc">完成新考勤机对接，实现签入签出卡判断、工时累加、自动判断加班并输出报表。</div>
+          <div class="p2-desc">对接新考勤机，自动识别上下班打卡、累加分段工时、判断加班并生成报表。</div>
           <div class="p2-vals"><span class="v-tag">设备直连免导表</span><span class="v-tag">工时加班自动核算</span></div>
         </div>
         <div class="p2-row">
@@ -500,7 +520,7 @@
         <div class="p2-row">
           <div><span class="owner-pill owner-gus">GUS</span></div>
           <div class="p2-name">供应商考核管理</div>
-          <div class="p2-desc">延伸 Onsite 管理、违规押金自动扣款、供应商分级考核、劳务工星级评定、旺季供给统计与标准文件库管理。</div>
+          <div class="p2-desc">Onsite 管理、违规押金自动扣款、供应商分级考核、劳务工星级评定、旺季供给统计与标准文件库管理。</div>
           <div class="p2-vals"><span class="v-tag">评级与违规可管</span><span class="v-tag">旺季供给可视</span></div>
         </div>
 
@@ -508,7 +528,7 @@
         <div class="p2-row group-start">
           <div><span class="owner-pill owner-geu">GEU</span></div>
           <div class="p2-name">外派结合考勤管理</div>
-          <div class="p2-desc">明确仅外派员工享有探亲假资格，并支持外派后假期余额跨主体/规则转移。</div>
+          <div class="p2-desc">限制仅外派员工可申请探亲假，并支持外派后原假期余额按新主体规则自动转移。</div>
           <div class="p2-vals"><span class="v-tag">资格规则精准管控</span><span class="v-tag">减少人工核对</span></div>
         </div>
         <div class="p2-row">
@@ -534,13 +554,13 @@
         <div class="p2-row">
           <div><span class="owner-pill owner-fbu">FBU</span></div>
           <div class="p2-name">考勤合规管控</div>
-          <div class="p2-desc">依托全球规则配置中心，按国家/地区设定工时与加班阈值（硬拦截、预警、特批），贯通申请校验、工时监控及风险通知。</div>
+          <div class="p2-desc">按国家/地区配置工时与加班上限（支持拦截、预警或走特批），覆盖加班申请校验、实际工时监控及超限提醒。</div>
           <div class="p2-vals"><span class="v-tag orange">超工时风险事前拦截</span><span class="v-tag orange">海外合规可控</span></div>
         </div>
         <div class="p2-row">
           <div><span class="owner-pill owner-fbu">FBU</span></div>
           <div class="p2-name">考勤 T+1 确认</div>
-          <div class="p2-desc">T+1 自动推送前一日考勤结果，无异常一键确认，有异常直接发起补卡/请假等流程处理；未确认自动分级升级催办并留痕入核算。</div>
+          <div class="p2-desc">次日（T+1）自动推送前一天考勤结果，无异常一键确认，有异常直接发起补卡/请假流程；未确认自动逐级提醒，结果同步算薪。</div>
           <div class="p2-vals"><span class="v-tag">异常日清不堆积</span><span class="v-tag">减少封存前催办</span></div>
         </div>
 
@@ -550,7 +570,7 @@
           <div class="p2-name">供应商管理端到端</div>
           <div class="p2-desc">
             <ol>
-              <li>升级组织、报价与加班规则配置，支持多层级组织、多阶梯报价及全球工时、OT 与账单核算；拆分派遣与排班流程。</li>
+              <li>升级组织、报价与加班规则配置，支持多层级组织、多阶梯报价及全球工时、OT（加班）与账单核算；拆分派遣与排班流程。</li>
               <li>打通对账与报账流程：实现供应商线上对账和内部自动报账。</li>
               <li>建设移动端和管理报表，打通前端供应商引入流程。</li>
             </ol>
@@ -563,7 +583,7 @@
           <div class="p2-desc">
             <ol>
               <li><b>招聘触达：</b>招聘达成/编制/入职与人才库周报；<b>人事触达：</b>人员结构与流失率、干部满编/流动/晋升及管幅。</li>
-              <li><b>考勤触达：</b>日报、月报、工时统计分析；<b>绩效触达：</b>提交率、月度波动与绩效分析看板。</li>
+              <li><b>考勤触达：</b>日报、月报、工时统计分析；<b>绩效触达：</b>绩效提交率、月度波动与绩效分析看板。</li>
             </ol>
           </div>
           <div class="p2-vals"><span class="v-tag orange">管理数据自动触达</span><span class="v-tag">减少人工导表</span></div>
