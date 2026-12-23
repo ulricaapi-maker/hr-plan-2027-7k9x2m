@@ -155,82 +155,123 @@
   .legend-swatch { width: 16px; height: 10px; border-radius: 2px; display: inline-block; }
 
   /* ============================================================
-     P0：2027年人力域需求总览（全集团）
+     P0：2027人力域需求总览（全集团 · 1:1 复刻截图 2 质感与数据）
      ============================================================ */
+  .ov-sub { font-size: 11.5px; color: #34465F; margin-top: 6px; padding-left: 20px; }
   .ov-body {
-    flex: 1; margin-left: 20px; display: flex; flex-direction: column; gap: 11px; margin-top: 2px;
+    flex: 1; margin-left: 20px; display: flex; flex-direction: column; gap: 11px; margin-top: 8px;
   }
-  .ov-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ov-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .ov-kpi {
-    background: #fff; border: 1px solid var(--border); border-left: 4.5px solid var(--navy);
-    border-radius: 6px; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between;
+    background: #fff; border: 1px solid #E3E8F0; border-radius: 10px;
+    padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
+    position: relative; overflow: hidden;
   }
-  .ov-kpi.orange { border-left-color: var(--orange); }
-  .ov-kpi.sky { border-left-color: #3B6CC4; }
-  .ov-kpi-l { display: flex; flex-direction: column; gap: 2px; }
-  .ov-kpi-l span { font-size: 11px; color: var(--gray-text); font-weight: 600; }
-  .ov-kpi-l b { font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1.05; font-variant-numeric: tabular-nums; }
-  .ov-kpi-l b small { font-size: 12px; font-weight: 600; color: var(--gray); margin-left: 3px; }
-  .ov-kpi-r {
-    font-size: 10.5px; font-weight: 600; color: var(--navy); background: var(--sky-bg);
-    padding: 4px 10px; border-radius: 4px; text-align: right; line-height: 1.3;
+  .ov-kpi::before {
+    content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3.5px;
+    border-radius: 0 3px 3px 0; background: #0E1D49;
   }
-  .ov-kpi.orange .ov-kpi-r { background: var(--peach-bg); color: #C2530A; }
+  .ov-kpi.teal::before { background: #0F766E; }
+  .ov-kpi.orange::before { background: #ED7422; }
+  .ov-kpi-l { display: flex; flex-direction: column; gap: 4px; padding-left: 4px; }
+  .ov-kpi-l span { font-size: 11px; color: #64748B; font-weight: 500; }
+  .ov-kpi-l b { font-size: 27px; font-weight: 800; color: #0E1D49; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ov-kpi-l b small { font-size: 12.5px; font-weight: 600; color: #64748B; margin-left: 3px; }
+  .ov-kpi-pill {
+    font-size: 10.6px; font-weight: 600; color: #0F766E; background: #E6F6F4;
+    padding: 4px 10px; border-radius: 5px; white-space: nowrap;
+  }
 
-  .ov-charts { flex: 1; display: grid; grid-template-columns: 1.08fr 1.08fr 0.96fr; gap: 14px; min-height: 0; }
+  .ov-charts { flex: 1; display: grid; grid-template-columns: 1fr 1.08fr 1.06fr; gap: 16px; min-height: 0; }
   .ov-card {
-    background: #fff; border: 1px solid var(--border); border-radius: 6px;
-    padding: 11px 14px; display: flex; flex-direction: column; gap: 7px; min-height: 0;
+    background: #fff; border: 1px solid #E3E8F0; border-radius: 10px;
+    padding: 12px 15px; display: flex; flex-direction: column; gap: 8px; min-height: 0;
   }
   .ov-card-head {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 12.6px; font-weight: 700; color: var(--navy);
+    font-size: 12.5px; font-weight: 700; color: #0E1D49;
   }
-  .ov-card-head small { font-size: 10.2px; font-weight: 400; color: var(--gray); }
-  .ov-bars { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+  .ov-card-head .title-dot { display: inline-flex; align-items: center; gap: 6px; }
+  .ov-card-head .title-dot::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: #0E1D49;
+  }
+  .ov-card-head .title-dot.teal::before { background: #0F766E; }
+  .ov-card-head .title-dot.orange::before { background: #ED7422; }
+  .ov-card-head small { font-size: 10.2px; font-weight: 400; color: #94A3B8; }
+  .ov-bars { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; }
   .ov-bar-row {
-    display: grid; grid-template-columns: 56px 1fr 38px; align-items: center; gap: 8px; font-size: 10.8px;
+    display: grid; grid-template-columns: 42px 1fr 24px; align-items: center; gap: 9px; font-size: 10.8px;
   }
-  .ov-bar-row.pct { grid-template-columns: 60px 1fr 42px; }
-  .ov-bar-lbl { color: var(--gray-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ov-bar-track { height: 11px; background: #EEF2F7; border-radius: 999px; overflow: hidden; }
-  .ov-bar-fill { height: 100%; border-radius: 999px; background: var(--navy); }
-  .ov-bar-fill.s2 { background: #2D4E8C; }
-  .ov-bar-fill.s3 { background: #5B83C9; }
-  .ov-bar-fill.s4 { background: var(--sky); }
-  .ov-bar-fill.orange { background: var(--orange); }
+  .ov-bar-row.pct { grid-template-columns: 52px 1fr 38px; }
+  .ov-bar-lbl { color: #475569; white-space: nowrap; }
+  .ov-bar-track { height: 13px; background: #F1F5F9; border-radius: 3px; overflow: hidden; }
+  .ov-bar-fill { height: 100%; border-radius: 3px; background: #0E234A; }
+  .ov-bar-fill.b2 { background: #1D3B6E; }
+  .ov-bar-fill.b3 { background: #2B5294; }
+  .ov-bar-fill.b4 { background: #4B74B5; }
+  .ov-bar-fill.b5 { background: #6A8EC4; }
+  .ov-bar-fill.b6 { background: #8BA8D1; }
+  .ov-bar-fill.b7 { background: #A3BADA; }
+  .ov-bar-fill.t1 { background: #0F766E; }
+  .ov-bar-fill.t2 { background: #1A8A80; }
+  .ov-bar-fill.t3 { background: #2A9D92; }
+  .ov-bar-fill.t4 { background: #4DB3A8; }
+  .ov-bar-fill.t5 { background: #70C3BA; }
+  .ov-bar-fill.t6 { background: #93D1CA; }
   .ov-bar-fill.gray { background: #94A3B8; }
-  .ov-bar-val { text-align: right; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; font-size: 10.6px; }
-  .ov-note { font-size: 10px; color: var(--gray); margin-top: 2px; }
+  .ov-bar-val { text-align: right; font-weight: 700; color: #0E1D49; font-variant-numeric: tabular-nums; font-size: 10.6px; }
+  .ov-note { font-size: 10.2px; color: #64748B; margin-top: 2px; }
 
-  /* 用工维度比例条 */
-  .emp-split { display: flex; height: 22px; border-radius: 4px; overflow: hidden; gap: 2px; margin-top: 2px; }
-  .emp-seg-a { background: var(--navy); color: #fff; font-size: 10.2px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  .emp-seg-b { background: var(--orange); color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  .emp-meta { display: flex; justify-content: space-between; font-size: 10.4px; color: var(--gray-text); margin-top: 2px; }
-  .prio-bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; margin: 4px 0 6px; }
+  /* 用工维度与事项体量分布小卡片 */
+  .emp-legend { display: inline-flex; align-items: center; gap: 8px; font-size: 9.8px; color: #64748B; font-weight: 400; }
+  .emp-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 1.5px; margin-right: 3px; vertical-align: middle; }
+  .emp-box {
+    background: #F8FAFC; border: 1px solid #E8EDF4; border-radius: 7px;
+    padding: 8px 11px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .emp-box-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
+  .emp-box-top .l { display: flex; align-items: center; gap: 6px; font-weight: 700; color: #0E1D49; }
+  .emp-box-top .l em {
+    font-style: normal; font-size: 9.5px; font-weight: 600; color: #475569;
+    background: #E8EEF5; padding: 1px 6px; border-radius: 3px;
+  }
+  .emp-box-top .r { font-weight: 700; color: #0E1D49; font-variant-numeric: tabular-nums; }
+  .emp-box-top .r small { font-weight: 500; color: #64748B; }
+  .emp-track { height: 7px; background: #DCE3EC; border-radius: 999px; overflow: hidden; }
+  .emp-fill-a { height: 100%; background: #0E1D49; border-radius: 999px; }
+  .emp-fill-b { height: 100%; background: #ED7422; border-radius: 999px; }
+  .emp-box-bot { display: flex; justify-content: space-between; font-size: 9.8px; color: #64748B; }
+  .emp-box-bot b.o { color: #EA580C; font-weight: 600; }
+
+  .prio-bar { display: flex; height: 12px; border-radius: 4px; overflow: hidden; gap: 2px; margin: 2px 0 4px; }
   .prio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .prio-box { background: var(--bg-page); border: 1px solid #E6EBF2; border-radius: 4px; padding: 6px 4px; text-align: center; }
-  .prio-box span { display: block; font-size: 10px; color: var(--gray); font-weight: 600; }
-  .prio-box b { display: block; font-size: 15px; color: var(--navy); font-variant-numeric: tabular-nums; margin-top: 1px; }
-  .prio-box.p0 b { color: var(--orange); }
+  .prio-box { background: #F8FAFC; border: 1px solid #EDF1F6; border-radius: 5px; padding: 6px 4px; text-align: center; }
+  .prio-box.p0 { background: #FFF7F1; border-color: #FDE2CE; }
+  .prio-box span { display: block; font-size: 9.8px; color: #64748B; font-weight: 600; }
+  .prio-box.p0 span { color: #C2530A; }
+  .prio-box b { display: block; font-size: 13.5px; color: #0E1D49; font-variant-numeric: tabular-nums; margin-top: 1px; }
 
   /* 底部痛点归因 */
   .ov-pains {
-    background: var(--bg-page); border: 1px solid var(--border); border-radius: 6px;
+    background: #F8FAFC; border: 1px solid #E3E8F0; border-radius: 10px;
     padding: 9px 14px 11px; display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
   }
-  .ov-pains-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--navy); }
-  .ov-pains-head small { font-size: 10px; font-weight: 400; color: var(--gray); }
-  .ov-pain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .ov-pains-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #0E1D49; }
+  .ov-pains-head .l { display: inline-flex; align-items: center; gap: 6px; }
+  .ov-pains-head .l::before { content: ""; width: 3px; height: 13px; border-radius: 2px; background: #ED7422; }
+  .ov-pains-head .l small { font-size: 10.5px; font-weight: 400; color: #64748B; }
+  .ov-pains-head .r { font-size: 10.8px; font-weight: 600; color: #1E40AF; }
+  .ov-pain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
   .ov-pain {
-    background: #fff; border: 1px solid #E2E8F0; border-radius: 5px; padding: 8px 10px;
-    display: flex; flex-direction: column; gap: 3px;
+    background: #fff; border: 1px solid #E2E8F0; border-radius: 7px; padding: 8px 11px;
+    display: flex; flex-direction: column; gap: 4px;
   }
   .ov-pain-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .ov-pain-top b { font-size: 11.4px; color: var(--navy); }
-  .ov-pain-top span { font-size: 10px; font-weight: 700; color: var(--orange); background: var(--peach-bg); padding: 1px 6px; border-radius: 3px; white-space: nowrap; }
-  .ov-pain p { font-size: 10.2px; color: var(--gray-text); line-height: 1.32; }
+  .ov-pain-top b { font-size: 11.4px; color: #0E1D49; }
+  .ov-pain-top span { font-size: 9.8px; font-weight: 700; color: #1E3A8A; background: #EFF6FF; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+  .ov-pain-top span.g { color: #0F766E; background: #E6F6F4; }
+  .ov-pain-top span.o { color: #C2530A; background: #FFF7F1; }
+  .ov-pain p { font-size: 10px; color: #64748B; line-height: 1.34; }
 
   /* ============================================================
      P1：集团对 IT 的需求总览（双栏框 + 深藏蓝底座）
@@ -396,33 +437,32 @@
   <a href="#p4">5 · ASSC 对 IT</a>
 </nav>
 
-<!-- ==================== 第 1 页：2027年人力域需求总览（全集团） ==================== -->
+<!-- ==================== 第 1 页：2027人力域需求总览（全集团） ==================== -->
 <section class="slide-wrap" id="p0">
-  <div class="slide-caption"><span><b>第 1 页</b> · 2027年人力域需求总览（全集团 · 27规划汇总版 2026-12-22）</span><span>1280 × 720</span></div>
+  <div class="slide-caption"><span><b>第 1 页</b> · 2027人力域需求总览（全集团）</span><span>1280 × 720</span></div>
   <div class="slide">
     <div class="deco-navy"></div>
     <div class="deco-orange"></div>
-    <div class="slide-header">
+    <div class="slide-header" style="margin-bottom:2px;">
       <div class="header-top">
-        <div class="slide-title">2027年人力域需求总览（全集团）</div>
+        <div class="slide-title">2027人力域需求总览（全集团）</div>
       </div>
       <div class="title-rule"></div>
     </div>
+    <div class="ov-sub">盘点业务真实诉求、归并同类痛点，聚焦核心域收敛出 2027 年度重点建设事项</div>
 
     <div class="ov-body">
       <!-- 顶部 3 KPI -->
       <div class="ov-kpis">
         <div class="ov-kpi">
-          <div class="ov-kpi-l"><span>有效业务诉求</span><b>399<small>条</small></b></div>
-          <div class="ov-kpi-r">大事项 51 项<br/>小需求 348 条</div>
+          <div class="ov-kpi-l"><span>盘点业务诉求</span><b>425<small>条</small></b></div>
         </div>
-        <div class="ov-kpi sky">
-          <div class="ov-kpi-l"><span>三大核心域占比</span><b>64.4<small>%</small></b></div>
-          <div class="ov-kpi-r">绩效 / 基础人事 / 假勤<br/>合计 226 条</div>
+        <div class="ov-kpi teal">
+          <div class="ov-kpi-l"><span>三大核心域占比</span><b>67.7<small>%</small></b></div>
+          <div class="ov-kpi-pill">绩效 / 人事 / 假勤</div>
         </div>
         <div class="ov-kpi orange">
-          <div class="ov-kpi-l"><span>P0 + P1 高优占比</span><b>45.3<small>%</small></b></div>
-          <div class="ov-kpi-r">已标注 342 条中<br/>高优共 155 条</div>
+          <div class="ov-kpi-l"><span>收敛重点事项</span><b>15<small>项</small></b></div>
         </div>
       </div>
 
@@ -430,92 +470,106 @@
       <div class="ov-charts">
         <!-- 左：提出方诉求分布 -->
         <div class="ov-card">
-          <div class="ov-card-head"><span>提出方诉求分布</span><small>共 464 条次（跨 BU 拆分）</small></div>
+          <div class="ov-card-head"><span class="title-dot">提出方诉求分布</span><small>单位：条次</small></div>
           <div class="ov-bars">
-            <div class="ov-bar-row"><span class="ov-bar-lbl">GUS</span><div class="ov-bar-track"><div class="ov-bar-fill" style="width:100%"></div></div><span class="ov-bar-val">78</span></div>
-            <div class="ov-bar-row"><span class="ov-bar-lbl">HSSC</span><div class="ov-bar-track"><div class="ov-bar-fill" style="width:93.6%"></div></div><span class="ov-bar-val">73</span></div>
-            <div class="ov-bar-row"><span class="ov-bar-lbl">GFHSSC</span><div class="ov-bar-track"><div class="ov-bar-fill s2" style="width:70.5%"></div></div><span class="ov-bar-val">55</span></div>
-            <div class="ov-bar-row"><span class="ov-bar-lbl">FBU</span><div class="ov-bar-track"><div class="ov-bar-fill s2" style="width:64.1%"></div></div><span class="ov-bar-val">50</span></div>
-            <div class="ov-bar-row"><span class="ov-bar-lbl">GEU</span><div class="ov-bar-track"><div class="ov-bar-fill s3" style="width:50%"></div></div><span class="ov-bar-val">39</span></div>
-            <div class="ov-bar-row"><span class="ov-bar-lbl">HCOE</span><div class="ov-bar-track"><div class="ov-bar-fill s3" style="width:39.7%"></div></div><span class="ov-bar-val">31</span></div>
-            <div class="ov-bar-row"><span class="ov-bar-lbl">GF</span><div class="ov-bar-track"><div class="ov-bar-fill s4" style="width:29.5%"></div></div><span class="ov-bar-val">23</span></div>
-            <div class="ov-bar-row"><span class="ov-bar-lbl">LBU / PBU</span><div class="ov-bar-track"><div class="ov-bar-fill s4" style="width:26.9%"></div></div><span class="ov-bar-val">各 21</span></div>
-            <div class="ov-bar-row"><span class="ov-bar-lbl">ABU</span><div class="ov-bar-track"><div class="ov-bar-fill gray" style="width:23.1%"></div></div><span class="ov-bar-val">18</span></div>
-            <div class="ov-bar-row"><span class="ov-bar-lbl">其他</span><div class="ov-bar-track"><div class="ov-bar-fill gray" style="width:70.5%"></div></div><span class="ov-bar-val">55</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">GUS</span><div class="ov-bar-track"><div class="ov-bar-fill" style="width:100%"></div></div><span class="ov-bar-val">87</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">HSSC</span><div class="ov-bar-track"><div class="ov-bar-fill b2" style="width:79.3%"></div></div><span class="ov-bar-val">69</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">FBU</span><div class="ov-bar-track"><div class="ov-bar-fill b3" style="width:63.2%"></div></div><span class="ov-bar-val">55</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">GEU</span><div class="ov-bar-track"><div class="ov-bar-fill b4" style="width:54.0%"></div></div><span class="ov-bar-val">47</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">HCOE</span><div class="ov-bar-track"><div class="ov-bar-fill b5" style="width:33.3%"></div></div><span class="ov-bar-val">29</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">PBU</span><div class="ov-bar-track"><div class="ov-bar-fill b6" style="width:26.4%"></div></div><span class="ov-bar-val">23</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">LBU</span><div class="ov-bar-track"><div class="ov-bar-fill b6" style="width:25.3%"></div></div><span class="ov-bar-val">22</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">ABU</span><div class="ov-bar-track"><div class="ov-bar-fill b7" style="width:20.7%"></div></div><span class="ov-bar-val">18</span></div>
+            <div class="ov-bar-row"><span class="ov-bar-lbl">其他</span><div class="ov-bar-track"><div class="ov-bar-fill gray" style="width:20.7%"></div></div><span class="ov-bar-val">18</span></div>
           </div>
-          <div class="ov-note">GUS、HSSC、GFHSSC、FBU 为前四大主力诉求方</div>
         </div>
 
         <!-- 中：正式员工模块集中度 -->
         <div class="ov-card">
-          <div class="ov-card-head"><span>正式员工模块集中度</span><small>共 351 条</small></div>
+          <div class="ov-card-head"><span class="title-dot teal">正式员工模块集中度</span><small>共 396 条</small></div>
           <div class="ov-bars">
-            <div class="ov-bar-row pct"><span class="ov-bar-lbl">绩效</span><div class="ov-bar-track"><div class="ov-bar-fill orange" style="width:100%"></div></div><span class="ov-bar-val">32.2%</span></div>
-            <div class="ov-bar-row pct"><span class="ov-bar-lbl">基础人事</span><div class="ov-bar-track"><div class="ov-bar-fill orange" style="width:64.6%"></div></div><span class="ov-bar-val">20.8%</span></div>
-            <div class="ov-bar-row pct"><span class="ov-bar-lbl">假勤</span><div class="ov-bar-track"><div class="ov-bar-fill orange" style="width:35.4%"></div></div><span class="ov-bar-val">11.4%</span></div>
-            <div class="ov-bar-row pct"><span class="ov-bar-lbl">招聘</span><div class="ov-bar-track"><div class="ov-bar-fill s2" style="width:23.9%"></div></div><span class="ov-bar-val">7.7%</span></div>
-            <div class="ov-bar-row pct"><span class="ov-bar-lbl">全局</span><div class="ov-bar-track"><div class="ov-bar-fill s3" style="width:18.6%"></div></div><span class="ov-bar-val">6.0%</span></div>
-            <div class="ov-bar-row pct"><span class="ov-bar-lbl">编制</span><div class="ov-bar-track"><div class="ov-bar-fill s3" style="width:16.8%"></div></div><span class="ov-bar-val">5.4%</span></div>
-            <div class="ov-bar-row pct"><span class="ov-bar-lbl">薪酬</span><div class="ov-bar-track"><div class="ov-bar-fill s4" style="width:15.8%"></div></div><span class="ov-bar-val">5.1%</span></div>
-            <div class="ov-bar-row pct"><span class="ov-bar-lbl">其他</span><div class="ov-bar-track"><div class="ov-bar-fill gray" style="width:35.4%"></div></div><span class="ov-bar-val">11.4%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">绩效</span><div class="ov-bar-track"><div class="ov-bar-fill t1" style="width:100%"></div></div><span class="ov-bar-val">30.8%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">基础人事</span><div class="ov-bar-track"><div class="ov-bar-fill t1" style="width:72.1%"></div></div><span class="ov-bar-val">22.2%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">假勤</span><div class="ov-bar-track"><div class="ov-bar-fill t2" style="width:47.4%"></div></div><span class="ov-bar-val">14.6%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">招聘</span><div class="ov-bar-track"><div class="ov-bar-fill t3" style="width:23.1%"></div></div><span class="ov-bar-val">7.1%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">全局</span><div class="ov-bar-track"><div class="ov-bar-fill t4" style="width:18.2%"></div></div><span class="ov-bar-val">5.6%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">薪酬</span><div class="ov-bar-track"><div class="ov-bar-fill t5" style="width:17.2%"></div></div><span class="ov-bar-val">5.3%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">编制</span><div class="ov-bar-track"><div class="ov-bar-fill t6" style="width:16.6%"></div></div><span class="ov-bar-val">5.1%</span></div>
+            <div class="ov-bar-row pct"><span class="ov-bar-lbl">其他</span><div class="ov-bar-track"><div class="ov-bar-fill gray" style="width:30.2%"></div></div><span class="ov-bar-val">9.3%</span></div>
           </div>
-          <div class="ov-note">绩效、基础人事、假勤三大核心域合计占 64.4%</div>
+          <div class="ov-note">绩效、基础人事、假勤三大核心域合计占 67.7%</div>
         </div>
 
-        <!-- 右：用工维度 + 提出方优先级 -->
+        <!-- 右：用工维度与事项体量分布 + 提出方优先级 -->
         <div class="ov-card" style="justify-content:space-between;">
-          <div style="display:flex;flex-direction:column;gap:5px;">
-            <div class="ov-card-head"><span>用工维度分布</span><small>共 399 条</small></div>
-            <div class="emp-split">
-              <div class="emp-seg-a" style="width:88%">正式员工 88.0%</div>
-              <div class="emp-seg-b" style="width:12%">12%</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="ov-card-head">
+              <span class="title-dot orange">用工维度与事项体量分布</span>
+              <span class="emp-legend"><span><i style="background:#0E1D49"></i>大事项</span><span><i style="background:#CBD5E1"></i>小需求</span></span>
             </div>
-            <div class="emp-meta">
-              <span>HRONE 核心：<b>351 条</b>（大事项 40）</span>
-              <span>OTWS 核心：<b>48 条</b>（大事项 11）</span>
+
+            <div class="emp-box">
+              <div class="emp-box-top">
+                <span class="l">正式员工 <em>HRONE 核心</em></span>
+                <span class="r">375 条 <small>(88.2%)</small></span>
+              </div>
+              <div class="emp-track"><div class="emp-fill-a" style="width:10.4%"></div></div>
+              <div class="emp-box-bot"><span>大事项 10.4% (39条)</span><span>小需求 89.6% (336条)</span></div>
+            </div>
+
+            <div class="emp-box">
+              <div class="emp-box-top">
+                <span class="l">劳务工管理 <em>OTWS 核心</em></span>
+                <span class="r">50 条 <small>(11.8%)</small></span>
+              </div>
+              <div class="emp-track"><div class="emp-fill-b" style="width:20.0%"></div></div>
+              <div class="emp-box-bot"><b class="o">大事项 20.0% (10条)</b><span>小需求 80.0% (40条)</span></div>
             </div>
           </div>
 
-          <div style="height:1px;background:#EDF1F6;"></div>
-
-          <div style="display:flex;flex-direction:column;gap:4px;">
-            <div class="ov-card-head"><span>提出方优先级分布</span><small>P0 + P1 占 45.3%</small></div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="ov-card-head">
+              <span class="title-dot">提出方优先级分布</span>
+              <small style="color:#EA580C;font-weight:700;">P0+P1 占 47.1%</small>
+            </div>
             <div class="prio-bar">
-              <div style="width:7.3%;background:var(--orange)"></div>
-              <div style="width:38.0%;background:var(--navy)"></div>
-              <div style="width:34.5%;background:#5B83C9"></div>
-              <div style="width:20.2%;background:#CBD5E1"></div>
+              <div style="width:9.4%;background:#ED7422"></div>
+              <div style="width:37.7%;background:#0E1D49"></div>
+              <div style="width:34.3%;background:#5B83C9"></div>
+              <div style="width:18.6%;background:#CBD5E1"></div>
             </div>
             <div class="prio-grid">
-              <div class="prio-box p0"><span>P0 紧急</span><b>25</b></div>
-              <div class="prio-box"><span>P1 高优</span><b>130</b></div>
-              <div class="prio-box"><span>P2 中优</span><b>118</b></div>
-              <div class="prio-box"><span>P3 低优</span><b>69</b></div>
+              <div class="prio-box p0"><span>P0</span><b>39</b></div>
+              <div class="prio-box"><span>P1</span><b>156</b></div>
+              <div class="prio-box"><span>P2</span><b>142</b></div>
+              <div class="prio-box"><span>P3</span><b>77</b></div>
             </div>
-            <div class="ov-note">已标注 342 条（另有 57 条待确认优先级）</div>
           </div>
         </div>
       </div>
 
-      <!-- 底部：四大核心痛点归因 -->
+      <!-- 底部：核心痛点归因 -->
       <div class="ov-pains">
-        <div class="ov-pains-head"><span>核心痛点归因</span><small>基于 399 条需求原文高频主题（可多命中）</small></div>
+        <div class="ov-pains-head">
+          <span class="l">核心痛点归因 <small>（需求原文高频关键词）</small></span>
+          <span class="r">→ 导出 2027 建设方向：提效率 · 保合规 · 通流程</span>
+        </div>
         <div class="ov-pain-grid">
           <div class="ov-pain">
-            <div class="ov-pain-top"><b>01 系统能力补齐</b><span>147 条</span></div>
-            <p>配置、字段、规则、校验、权限及自定义能力完善。</p>
+            <div class="ov-pain-top"><b>01 自动化打通</b><span>84 次</span></div>
+            <p>入职签约、资产领用归还、邮箱开通等跨流程自动串联</p>
           </div>
           <div class="ov-pain">
-            <div class="ov-pain-top"><b>02 自动化打通</b><span>98 条</span></div>
-            <p>入职签约、资产领用、接口同步等跨系统流程自动串联。</p>
+            <div class="ov-pain-top"><b>02 系统能力补齐</b><span>64 次</span></div>
+            <p>补足多国规则配置、跨流程联动与自定义字段能力</p>
           </div>
           <div class="ov-pain">
-            <div class="ov-pain-top"><b>03 减手工与保合规</b><span>64 条</span></div>
-            <p>批量处理、到期/异常预警提醒、工时与工签合规管控。</p>
+            <div class="ov-pain-top"><b>03 报表与导出</b><span class="g">30 次</span></div>
+            <p>支撑薪酬档案、多证件台账与异动看板批量导出分析</p>
           </div>
           <div class="ov-pain">
-            <div class="ov-pain-top"><b>04 报表与导出</b><span>45 条</span></div>
-            <p>薪酬档案、台账、考勤批量导出与看板分析支撑。</p>
+            <div class="ov-pain-top"><b>04 减手工与保合规</b><span class="o">45 次</span></div>
+            <p>消除考勤异常人工催办（T+1 自动推送确认），强化工时与工签合规预警</p>
           </div>
         </div>
       </div>
@@ -585,7 +639,7 @@
               <div class="val-tags">
                 <span class="v-tag">编制到入职全流程打通</span>
                 <span class="v-tag">候选人资产集团沉淀</span>
-                <span class="v-tag orange">防跨 BU 撞单</span>
+                <span class="v-tag orange">海外招聘流程在线可控</span>
               </div>
             </div>
           </div>
