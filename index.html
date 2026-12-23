@@ -320,6 +320,20 @@
   .g-pts { padding-left: 16px; display: flex; flex-direction: column; gap: 1.5px; font-size: 10.6px; line-height: 1.32; color: var(--gray-text); }
   .g-pts b { color: var(--navy); font-weight: 600; }
 
+  /* 第 2 页专属呼吸感微调（4 项右栏更舒展） */
+  .compact-p1 { gap: 16px; }
+  .compact-p1 .group-rows .g-row { padding: 8px 17px; gap: 5px; }
+  .compact-p1 .group-rows .g-row-title { font-size: 12.6px; }
+  .compact-p1 .group-rows .g-row-desc { font-size: 10.3px; line-height: 1.45; }
+  .compact-p1 .group-rows .g-pts { font-size: 10px; line-height: 1.42; gap: 2.5px; }
+  .compact-p1 .group-rows .val-tags { margin-top: 3px; gap: 5px; }
+  .compact-p1 .group-rows .v-tag { height: 18px; padding: 0 7px; font-size: 9.6px; }
+  .compact-p1 .p1-base { height: 100px; }
+  .compact-p1 .p1-base-item { padding: 12px 18px; gap: 5px; }
+  .compact-p1 .p1-base-item .g-row-title { font-size: 12.8px; }
+  .compact-p1 .p1-base-item .g-row-desc { font-size: 10.6px; line-height: 1.42; }
+  .compact-p1 .p1-base-item .v-tag { height: 18px; padding: 0 7px; font-size: 9.6px; }
+
   .p1-base {
     border-radius: 6px; background: var(--navy);
     display: grid; grid-template-columns: 142px 1fr 1fr;
@@ -621,7 +635,7 @@
         <div class="ov-pain-grid">
           <div class="ov-pain">
             <div class="ov-pain-top"><b>01 系统能力补齐</b><span>147 次</span></div>
-            <p>覆盖证照管理、集管干部全流程（招聘/入离职/调动）、流水定薪线上化及规则校验等能力</p>
+            <p>覆盖证照管理、流水定薪线上化及规则校验等能力</p>
           </div>
           <div class="ov-pain">
             <div class="ov-pain-top"><b>02 自动化打通</b><span>98 次</span></div>
@@ -658,7 +672,7 @@
       <div class="title-rule"></div>
     </div>
 
-    <div class="p1-body">
+    <div class="p1-body compact-p1">
       <div class="p1-top">
         <!-- 左：组织与人才（3 项） -->
         <div class="group-box">
